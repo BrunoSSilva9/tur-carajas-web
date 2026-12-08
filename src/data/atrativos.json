@@ -1,182 +1,313 @@
 [
   {
-    "id": "atr-lago-buritis",
-    "nome": "Lago dos Buritis",
-    "categoria": "natureza",
-    "descricaoCurta": "Atrativo natural urbano, aberto 24h.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "/images/atrativos/atr-lago-buritis.jpg",
-    "nota": 4.6,
-    "avaliacoes": 933
+    "id": "atr-orla-sebastiao-miranda",
+    "nome": "Orla Sebastião Miranda Filho",
+    "categoria": "praca-parque",
+    "descricaoCurta": "Cartão-postal de Marabá à beira do Rio Tocantins: restaurantes, bares e o pôr do sol mais bonito da região. Daqui sai a travessia para a Praia do Tucunaré.",
+    "localizacao": {
+      "bairro": "Marabá Pioneira"
+    },
+    "imagem": "/images/atrativos/atr-orla-sebastiao-miranda.jpg",
+    "creditoImagem": "Foto: SEMTUR Marabá",
+    "fonteImagemUrl": "https://semtur.maraba.pa.gov.br/pontos-turisticos/orla-sebastiao-miranda-filho/",
+    "interesses": [
+      "orla-por-do-sol",
+      "fotografia",
+      "passeios-de-barco"
+    ],
+    "duracaoMin": 90,
+    "custoEstimado": 0
   },
   {
-    "id": "atr-lago-prefeitura",
-    "nome": "Lago da Prefeitura",
+    "id": "atr-praia-do-tucunare",
+    "nome": "Praia do Tucunaré",
     "categoria": "natureza",
-    "descricaoCurta": "Ponto turístico urbano mais avaliado da cidade.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "/images/atrativos/atr-lago-prefeitura.jpg",
-    "nota": 4.7,
-    "avaliacoes": 1021
+    "descricaoCurta": "Banco de areia de cerca de 5 km² que surge no meio do Rio Tocantins na seca. Águas claras, calmas e quentes; acesso de barco a partir da orla.",
+    "localizacao": {
+      "bairro": "Rio Tocantins (acesso pela orla)"
+    },
+    "imagem": "/images/atrativos/atr-praia-do-tucunare.jpg",
+    "creditoImagem": "Foto: SEMTUR Marabá",
+    "fonteImagemUrl": "https://semtur.maraba.pa.gov.br/pontos-turisticos/praia-do-tucunare-2/",
+    "interesses": [
+      "praias-de-rio",
+      "passeios-de-barco",
+      "fotografia"
+    ],
+    "duracaoMin": 180,
+    "custoEstimado": 15,
+    "mesesDisponiveis": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "sazonalLabel": "Disponível de maio a outubro"
   },
   {
-    "id": "atr-morro-antenas",
-    "nome": "Morro das Antenas",
+    "id": "atr-praia-do-geladinho",
+    "nome": "Praia do Geladinho",
     "categoria": "natureza",
-    "descricaoCurta": "Mirante da cidade; avaliações pedem mais infraestrutura.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "/images/atrativos/atr-morro-antenas.jpg",
-    "nota": 4.7,
-    "avaliacoes": 132
+    "descricaoCurta": "Praia de rio de águas calmas, claras e frias que se estende por 2,3 km na seca do Tocantins; o auge é em agosto.",
+    "localizacao": {
+      "bairro": "Rio Tocantins"
+    },
+    "imagem": "/images/atrativos/atr-praia-do-geladinho.jpg",
+    "creditoImagem": "Foto: SEMTUR Marabá",
+    "fonteImagemUrl": "https://semtur.maraba.pa.gov.br/pontos-turisticos/praia-do-geladinho-2/",
+    "interesses": [
+      "praias-de-rio",
+      "passeios-de-barco"
+    ],
+    "duracaoMin": 180,
+    "custoEstimado": 15,
+    "mesesDisponiveis": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "sazonalLabel": "Disponível na seca do rio (jun–out)"
   },
   {
-    "id": "atr-veredas-carajas",
-    "nome": "Parque Municipal Veredas dos Carajás",
-    "categoria": "natureza",
-    "descricaoCurta": "Trilhas e rapel; abre só aos fins de semana.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "/images/atrativos/atr-parque-mun-veredas-carajas.jpg",
-    "nota": 4.5,
-    "avaliacoes": 99
+    "id": "atr-museu-francisco-coelho",
+    "nome": "Museu Municipal Francisco Coelho",
+    "categoria": "cultura",
+    "descricaoCurta": "Em um prédio dos anos 1930 no núcleo histórico, conta a história de Marabá desde a Casa Marabá, fundada em 1898 entre os rios Tocantins e Itacaiúnas.",
+    "localizacao": {
+      "bairro": "Rua 5 de Abril · Marabá Pioneira"
+    },
+    "imagem": "/images/atrativos/atr-museu-francisco-coelho.jpg",
+    "creditoImagem": "Foto: Túllio F / Wikimedia Commons (CC BY-SA 4.0)",
+    "fonteImagemUrl": "https://commons.wikimedia.org/wiki/File:Museu_Municipal_Francisco_Coelho_-_Marab%C3%A1_-_20231011115014.JPG",
+    "interesses": [
+      "historia-ferrovia",
+      "artesanato-cultura"
+    ],
+    "duracaoMin": 60,
+    "custoEstimado": 0
   },
   {
-    "id": "atr-bosque-gonzaguinha",
-    "nome": "Bosque Gonzaguinha",
-    "categoria": "natureza",
-    "descricaoCurta": "Bosque com animais silvestres.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "/images/atrativos/atr-bosque-gonzaguinha.jpg",
-    "nota": 4.7,
-    "avaliacoes": 190
+    "id": "atr-estacao-ferroviaria",
+    "nome": "Estação Ferroviária de Marabá",
+    "categoria": "cultura",
+    "descricaoCurta": "Parada do trem de passageiros da Estrada de Ferro Carajás, uma das três linhas de longa distância com passageiros no Brasil. Km 738 da EFC.",
+    "localizacao": {
+      "bairro": "Pátio Ferroviário · Km 738 da EFC"
+    },
+    "imagem": "/images/atrativos/atr-estacao-ferroviaria.jpg",
+    "creditoImagem": "Foto: Túllio F / Wikimedia Commons (CC BY-SA 4.0)",
+    "fonteImagemUrl": "https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o_Ferrovi%C3%A1ria_de_Marab%C3%A1-PA.jpg",
+    "interesses": [
+      "historia-ferrovia",
+      "fotografia"
+    ],
+    "duracaoMin": 45,
+    "custoEstimado": 0
   },
   {
-    "id": "atr-arvore-samauma",
-    "nome": "Árvore Samaúma",
-    "categoria": "natureza",
-    "descricaoCurta": "Ponto pontual, pouco divulgado.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "/images/atrativos/atr-arvore-samauma.jpg",
-    "nota": 5.0,
-    "avaliacoes": 7
+    "id": "atr-ponte-rodoferroviaria",
+    "nome": "Ponte Rodoferroviária",
+    "categoria": "cultura",
+    "descricaoCurta": "Inaugurada em 1985 sobre o Rio Tocantins, leva ao mesmo tempo o trem da Estrada de Ferro Carajás e os carros da BR-155.",
+    "localizacao": {
+      "bairro": "BR-155 · sobre o Rio Tocantins"
+    },
+    "imagem": "/images/atrativos/atr-ponte-rodoferroviaria.jpg",
+    "creditoImagem": "Foto: Hallel / Wikimedia Commons (domínio público)",
+    "fonteImagemUrl": "https://commons.wikimedia.org/wiki/File:PonteMistaMaraba.JPG",
+    "interesses": [
+      "historia-ferrovia",
+      "fotografia",
+      "orla-por-do-sol"
+    ],
+    "duracaoMin": 30,
+    "custoEstimado": 0
   },
   {
-    "id": "atr-cachoeira-goiano",
-    "nome": "Cachoeira do Goiano",
-    "categoria": "natureza",
-    "descricaoCurta": "Acesso difícil; avaliações citam lixo no local.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "/images/atrativos/atr-cachoeira-goiano.jpg",
-    "nota": 4.5,
-    "avaliacoes": 166
+    "id": "atr-praca-duque-de-caxias",
+    "nome": "Praça Duque de Caxias",
+    "categoria": "praca-parque",
+    "descricaoCurta": "Patrimônio histórico dos anos 1880, com o busto de Duque de Caxias, o antigo coreto e boxes de comidas e lanches.",
+    "localizacao": {
+      "bairro": "Rua 5 de Abril · Marabá Pioneira"
+    },
+    "imagem": "/images/atrativos/atr-praca-duque-de-caxias.jpg",
+    "creditoImagem": "Foto: SEMTUR Marabá",
+    "fonteImagemUrl": "https://semtur.maraba.pa.gov.br/pontos-turisticos/praca-duque-de-caxias/",
+    "interesses": [
+      "historia-ferrovia",
+      "gastronomia-regional"
+    ],
+    "duracaoMin": 45,
+    "custoEstimado": 0
   },
   {
-    "id": "atr-cachoeira-cristalino",
-    "nome": "Cachoeira do Cristalino",
-    "categoria": "natureza",
-    "descricaoCurta": "Pouco avaliada, indício de acesso restrito.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "/images/atrativos/atr-cachoeira-cristalino.jpg",
-    "nota": 5.0,
-    "avaliacoes": 3
+    "id": "atr-praca-sao-felix-de-valois",
+    "nome": "Praça São Félix de Valois",
+    "categoria": "praca-parque",
+    "descricaoCurta": "Praça arborizada às margens do Tocantins, palco de shows e festivais e cenário preferido para fotos.",
+    "localizacao": {
+      "bairro": "Rua 5 de Abril, 663 · Marabá Pioneira"
+    },
+    "imagem": "/images/atrativos/atr-praca-sao-felix-de-valois.jpg",
+    "creditoImagem": "Foto: SEMTUR Marabá",
+    "fonteImagemUrl": "https://semtur.maraba.pa.gov.br/pontos-turisticos/praca-sao-felix-de-valois/",
+    "interesses": [
+      "orla-por-do-sol",
+      "fotografia",
+      "natal-eventos"
+    ],
+    "duracaoMin": 45,
+    "custoEstimado": 0
   },
   {
-    "id": "atr-cachoeira-camarao",
-    "nome": "Cachoeira do Camarão",
-    "categoria": "natureza",
-    "descricaoCurta": "Baixa divulgação.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
+    "id": "atr-cine-teatro-marrocos",
+    "nome": "Cine Teatro Marrocos",
+    "categoria": "cultura",
+    "descricaoCurta": "Primeiro cinema da cidade (anos 1940), hoje palco de espetáculos e oficinas de música e dança.",
+    "localizacao": {
+      "bairro": "Tv. Lauro Sodré, 228 · Marabá Pioneira"
+    },
+    "imagem": "/images/atrativos/atr-cine-teatro-marrocos.jpg",
+    "creditoImagem": "Foto: SEMTUR Marabá",
+    "fonteImagemUrl": "https://semtur.maraba.pa.gov.br/pontos-turisticos/cine-teatro-marrocos/",
+    "interesses": [
+      "artesanato-cultura",
+      "historia-ferrovia"
+    ],
+    "duracaoMin": 45,
+    "custoEstimado": 0
+  },
+  {
+    "id": "atr-casa-da-cultura",
+    "nome": "Fundação Casa da Cultura de Marabá",
+    "categoria": "cultura",
+    "descricaoCurta": "Criada em 1984, preserva o patrimônio cultural e natural do sul e sudeste do Pará, com pesquisa em arqueologia, botânica, zoologia e etnologia.",
+    "localizacao": {
+      "bairro": "Marabá Pioneira"
+    },
+    "imagem": "/images/atrativos/atr-casa-da-cultura.jpg",
+    "creditoImagem": "Foto: SEMTUR Marabá",
+    "fonteImagemUrl": "https://semtur.maraba.pa.gov.br/pontos-turisticos/fundacao-casa-da-cultura-de-maraba-fccm/",
+    "interesses": [
+      "artesanato-cultura",
+      "historia-ferrovia"
+    ],
+    "duracaoMin": 60,
+    "custoEstimado": 0
+  },
+  {
+    "id": "atr-palacete-augusto-dias",
+    "nome": "Palacete Augusto Dias",
+    "categoria": "cultura",
+    "descricaoCurta": "Prédio de 1939 tombado pelo município, construído para sediar os três poderes; mistura estilo neoclássico eclético e neocolonial.",
+    "localizacao": {
+      "bairro": "Marabá Pioneira"
+    },
+    "imagem": "/images/atrativos/atr-palacete-augusto-dias.jpg",
+    "creditoImagem": "Foto: Hallel / Wikimedia Commons (domínio público)",
+    "fonteImagemUrl": "https://commons.wikimedia.org/wiki/File:Palacete_Augusto_Dias.JPG",
+    "interesses": [
+      "historia-ferrovia",
+      "fotografia"
+    ],
+    "duracaoMin": 20,
+    "custoEstimado": 0
+  },
+  {
+    "id": "atr-natal-arvore-40m",
+    "nome": "Árvore de Natal de 40 metros",
+    "categoria": "praca-parque",
+    "descricaoCurta": "Destaque do Natal 2026 (tema \"O encontro\"): árvore gigante na entrada da Marabá Pioneira com dois túneis de luz e música — dá para entrar nela.",
+    "localizacao": {
+      "bairro": "Entrada da Marabá Pioneira"
+    },
+    "imagem": "/images/atrativos/atr-natal-arvore-40m.jpg",
+    "creditoImagem": "Foto: Portal Debate",
+    "fonteImagemUrl": "https://debatecarajas.com.br/maraba-acende-luzes-de-natal-apos-chegada-do-papai-noel-pelo-rio-tocantins/",
+    "interesses": [
+      "natal-eventos",
+      "fotografia"
+    ],
+    "duracaoMin": 45,
+    "custoEstimado": 0,
+    "destaqueNatal": true,
+    "mesesDisponiveis": [
+      12,
+      1
+    ],
+    "sazonalLabel": "Decoração de Natal (dezembro)"
+  },
+  {
+    "id": "atr-natal-casinha-papai-noel",
+    "nome": "Casinha do Papai Noel",
+    "categoria": "praca-parque",
+    "descricaoCurta": "No coreto da Praça Duque de Caxias, em frente ao Museu Municipal, com decoração especial de luzes. Aberta desde 1º de dezembro.",
+    "localizacao": {
+      "bairro": "Praça Duque de Caxias · Marabá Pioneira"
+    },
+    "imagem": "/images/atrativos/atr-natal-casinha-papai-noel.jpg",
+    "creditoImagem": "Foto: Prefeitura de Marabá",
+    "fonteImagemUrl": "https://debatecarajas.com.br/maraba-acende-luzes-de-natal-apos-chegada-do-papai-noel-pelo-rio-tocantins/",
+    "interesses": [
+      "natal-eventos"
+    ],
+    "duracaoMin": 40,
+    "custoEstimado": 0,
+    "destaqueNatal": true,
+    "mesesDisponiveis": [
+      12
+    ],
+    "sazonalLabel": "Decoração de Natal (dezembro)"
+  },
+  {
+    "id": "atr-natal-orla-encontro-dos-rios",
+    "nome": "Árvore de 20 m na Orla Encontro dos Rios",
+    "categoria": "praca-parque",
+    "descricaoCurta": "A segunda maior árvore de Natal da cidade, no pontal onde o Itacaiúnas encontra o Tocantins.",
+    "localizacao": {
+      "bairro": "Orla Encontro dos Rios"
+    },
     "imagem": "",
-    "nota": 4.8,
-    "avaliacoes": 10
+    "interesses": [
+      "natal-eventos",
+      "orla-por-do-sol",
+      "fotografia"
+    ],
+    "duracaoMin": 30,
+    "custoEstimado": 0,
+    "destaqueNatal": true,
+    "mesesDisponiveis": [
+      12,
+      1
+    ],
+    "sazonalLabel": "Decoração de Natal (dezembro)"
   },
   {
-    "id": "atr-campos-ferruginosos",
-    "nome": "Parque Nacional dos Campos Ferruginosos",
-    "categoria": "natureza",
-    "descricaoCurta": "Principal atrativo natural da região; avaliações pedem mais cuidado da comunidade.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "/images/atrativos/atr-parque-campos-refuginosos.jpg",
-    "nota": 4.8,
-    "avaliacoes": 20
-  },
-  {
-    "id": "atr-praca-biblia",
-    "nome": "Praça da Bíblia",
+    "id": "atr-natal-praca-da-liberdade",
+    "nome": "Natal de Luz na Praça da Liberdade",
     "categoria": "praca-parque",
-    "descricaoCurta": "Alta frequência de avaliações.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "/images/atrativos/atr-praca-biblia.jpg",
-    "nota": 4.6,
-    "avaliacoes": 751
-  },
-  {
-    "id": "atr-praca-guadalupe",
-    "nome": "Praça Virgem de Guadalupe",
-    "categoria": "praca-parque",
-    "descricaoCurta": "Boa para prática esportiva.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "/images/atrativos/atr-praca-virgem-guadalupe.jpg",
-    "nota": 4.6,
-    "avaliacoes": 100
-  },
-  {
-    "id": "atr-praca-luiz-gonzaga",
-    "nome": "Praça Luiz Gonzaga",
-    "categoria": "praca-parque",
-    "descricaoCurta": "Avaliação cita \"pouca estrutura para turismo\".",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "",
-    "nota": 4.3,
-    "avaliacoes": 70
-  },
-  {
-    "id": "atr-parque-linear-zulmira",
-    "nome": "Parque Linear Zulmira Arrais da Silva",
-    "categoria": "praca-parque",
-    "descricaoCurta": "Espaço para caminhada e piquenique.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "/images/atrativos/atr-parque-zulmira-silva.jpg",
-    "nota": 4.7,
-    "avaliacoes": 23
-  },
-  {
-    "id": "atr-praca-jeremias-santana",
-    "nome": "Praça Jeremias Ribeiro de Santana",
-    "categoria": "praca-parque",
-    "descricaoCurta": "Poucas avaliações.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "",
-    "nota": 4.8,
-    "avaliacoes": 4
-  },
-  {
-    "id": "atr-pracinha-alexa-martins",
-    "nome": "Pracinha Alexa Martins",
-    "categoria": "praca-parque",
-    "descricaoCurta": "Playground, uso familiar.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "",
-    "nota": 5.0,
-    "avaliacoes": 1
-  },
-  {
-    "id": "atr-youth-square",
-    "nome": "Youth Square",
-    "categoria": "praca-parque",
-    "descricaoCurta": "Espaço esportivo.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "/images/atrativos/atr-youth-square.jpg",
-    "nota": 4.5,
-    "avaliacoes": 379
-  },
-  {
-    "id": "atr-square-new-brazil",
-    "nome": "Square New Brazil",
-    "categoria": "praca-parque",
-    "descricaoCurta": "Reformado pela prefeitura.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "/images/atrativos/atr-square-new-brazil.jpg",
-    "nota": 3.7,
-    "avaliacoes": 155
+    "descricaoCurta": "Árvore de 12 metros e espaços decorados; a praça recebeu em 5/12 a primeira programação natalina do bairro, com neve artificial e Papai Noel.",
+    "localizacao": {
+      "bairro": "Praça da Liberdade"
+    },
+    "imagem": "/images/atrativos/atr-natal-praca-da-liberdade.jpg",
+    "creditoImagem": "Foto: Prefeitura de Marabá",
+    "fonteImagemUrl": "https://maraba.pa.gov.br/natal-de-luz-liberdade/",
+    "interesses": [
+      "natal-eventos"
+    ],
+    "duracaoMin": 40,
+    "custoEstimado": 0,
+    "destaqueNatal": true,
+    "mesesDisponiveis": [
+      12,
+      1
+    ],
+    "sazonalLabel": "Decoração de Natal (dezembro)"
   }
 ]

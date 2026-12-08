@@ -14,8 +14,8 @@ const opcoes: {
     icone: 'hiking',
     tag: 'Paz & Aventura',
     titulo: 'Sozinho',
-    descricao: 'Trilhas de contemplação e autodescoberta na floresta.',
-    dica: 'Para quem viaja só, as trilhas da Floresta Nacional oferecem guias nativos experientes e pontos de pura meditação junto às nascentes.',
+    descricao: 'Caminhadas pela orla, museus e o ritmo tranquilo da beira-rio.',
+    dica: 'Para quem viaja só, a Marabá Pioneira reúne em poucos quarteirões a orla, o Museu Municipal e as praças históricas — dá para fazer tudo a pé.',
   },
   {
     valor: 'casal',
@@ -23,24 +23,24 @@ const opcoes: {
     iconePreenchido: true,
     tag: 'Romântico',
     titulo: 'Em Casal',
-    descricao: 'Mirantes para pôr do sol e gastronomia intimista.',
-    dica: 'Para casais, o entardecer no Mirante do Vale dos Carajás com vista para a Serra Sul é uma das paradas mais inesquecíveis da região.',
+    descricao: 'Pôr do sol na orla e gastronomia intimista.',
+    dica: 'Para casais, o pôr do sol na orla, de frente para o encontro dos rios Tocantins e Itacaiúnas, é uma das paradas mais bonitas da cidade.',
   },
   {
     valor: 'familia',
     icone: 'family_restroom',
     tag: 'Acessível',
     titulo: 'Família',
-    descricao: 'Balneários seguros com água calma e fácil acesso.',
-    dica: 'Com a família, o Lago Municipal e o Balneário da Fazendinha possuem áreas rasas, quiosques com sombra e estrutura de socorro.',
+    descricao: 'Praças iluminadas, orla com espaço para as crianças e passeios curtos.',
+    dica: 'Com a família, a decoração de Natal — como a árvore gigante com túneis de luz na entrada da Marabá Pioneira — rende fotos e passeio noturno sem pressa.',
   },
   {
     valor: 'amigos',
     icone: 'groups',
     tag: 'Social & Ação',
     titulo: 'Amigos',
-    descricao: 'Cachoeiras com poços profundos e vivências em grupo.',
-    dica: 'Para a turma reunida, a Trilha das Três Quedas e a Cachoeira de Canaã garantem piscinas naturais fundas perfeitas para nado e saltos com segurança.',
+    descricao: 'Praias de rio, passeios de barco e programação cultural da cidade.',
+    dica: 'Para a turma reunida, na temporada de praias (maio a outubro) o barco sai da orla rumo à Praia do Tucunaré; no fim de ano, a agenda é Natal de Luz e Réveillon.',
   },
 ]
 
@@ -125,7 +125,7 @@ export function EtapaCompanhia({ valor, onSelecionar }: EtapaCompanhiaProps) {
         </div>
         <div className="flex flex-col min-w-0">
           <span className="font-label-md text-label-md text-on-surface font-semibold">
-            Dica de Canaã dos Carajás
+            Dica de Marabá
           </span>
           <p className="font-body-sm text-body-sm text-on-surface-variant">{selecionada.dica}</p>
         </div>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { Evento } from '../../types'
 import { categoriaEventoInfo } from './categoriaEventoInfo'
+import { CreditoFoto } from '../../components/ui/CreditoFoto'
 
 export function EventoCard({ evento }: { evento: Evento }) {
   const info = categoriaEventoInfo[evento.categoria]
@@ -13,9 +14,14 @@ export function EventoCard({ evento }: { evento: Evento }) {
       <div
         className={`relative h-40 w-full bg-gradient-to-br ${info.classePlaceholder} flex items-center justify-center`}
       >
-        <span className="material-symbols-outlined text-[36px] text-on-primary">
-          {evento.icone}
-        </span>
+        {evento.imagem ? (
+          <>
+            <img src={evento.imagem} alt={evento.nome} className="absolute inset-0 h-full w-full object-cover" />
+            <CreditoFoto credito={evento.creditoImagem} />
+          </>
+        ) : (
+          <span className="material-symbols-outlined text-[36px] text-on-primary">{evento.icone}</span>
+        )}
         <span
           className={`absolute top-3 left-3 font-label-sm text-label-sm px-space-sm py-space-xs rounded-full shadow-sm ${info.classeBadge}`}
         >

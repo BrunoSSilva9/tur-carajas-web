@@ -1,7 +1,7 @@
-import eventosData from '../data/eventos.mock.json'
+import eventosData from '../data/eventos.json'
 import type { Evento } from '../types'
 
-// Dados fictícios de demonstração — ver aviso em src/data/eventos.mock.json
+// Eventos reais de Marabá, com fonte — ver aviso em src/data/eventos.json
 const eventos = eventosData.eventos as Evento[]
 
 export async function listarEventos(): Promise<Evento[]> {

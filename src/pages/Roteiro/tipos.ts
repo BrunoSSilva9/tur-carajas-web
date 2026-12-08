@@ -9,45 +9,56 @@ export interface Parada {
   imagem: string
   infoExtra: string
   deslocamentoProximo?: string
+  /** 1 ou 2 (roteiro de fim de semana) */
+  dia?: number
 }
 
 export const paradasIniciais: Parada[] = [
   {
-    id: 'parada-1',
-    nome: 'Cachoeira do Goiano & Banho Natural',
-    categoria: 'Natureza',
-    categoriaCor: 'bg-primary-fixed text-on-primary-fixed',
+    id: 'parada-museu',
+    nome: 'Museu Municipal Francisco Coelho',
+    categoria: 'Cultura',
+    categoriaCor: 'bg-tertiary text-on-tertiary',
     horarioInicio: '09:00',
-    horarioFim: '11:30',
-    duracao: '2h30',
-    imagem:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBinGoNr82S8fCkQCh57Y1lm4kV80tEE-WwDvEQdgsY3NBMu9tMApC-pl0L8c4yMWfKCsERtlznK4sv0ONijX5iEbevGbd4tQbnvX3MN9aH_Sru3UCYnaHmAUCXAwoXfwqi6iODC48czDc2oNms-ymbHxmR1SIC5eM1W0Klyr_NyHA4euCmGmvqgZ9eTUt5RucfA_X59UqFvlW0cXDdF3bnJvq4gHbojrUmTiDM4KQwWuAXXqC6M5PD',
-    infoExtra: 'Entrada: R$ 15',
-    deslocamentoProximo: '15 min de carro (7.2 km) via PA-160',
+    horarioFim: '10:00',
+    duracao: '1h',
+    imagem: '/images/atrativos/atr-museu-francisco-coelho.jpg',
+    infoExtra: 'Gratuito',
+    deslocamentoProximo: 'A pé (mesma praça)',
   },
   {
-    id: 'parada-2',
-    nome: 'Feira do Produtor Clarindo Moraes da Silva',
+    id: 'parada-casinha',
+    nome: 'Casinha do Papai Noel · Praça Duque de Caxias',
+    categoria: 'Natal',
+    categoriaCor: 'bg-secondary-container text-on-secondary-container',
+    horarioInicio: '10:00',
+    horarioFim: '10:45',
+    duracao: '45min',
+    imagem: '/images/atrativos/atr-natal-casinha-papai-noel.jpg',
+    infoExtra: 'Gratuito',
+    deslocamentoProximo: '~15 min de deslocamento',
+  },
+  {
+    id: 'parada-ilha-verde',
+    nome: 'Almoço no Ilha Verde',
     categoria: 'Gastronomia',
-    categoriaCor: 'bg-secondary-fixed text-on-secondary-fixed',
-    horarioInicio: '12:00',
-    horarioFim: '13:45',
-    duracao: '1h45',
-    imagem:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuC7xHaiU1D8hVFR4bn5CroLfjo0Ztdo0SafYn72zyuOtLOCpJSZdpMW92gfXXxaCqjvx30oitSMqKYkisAJ4vFvOEG7mWkl-yMgFBEsb0Cxp5MaiMjVBK9Ack4Sicda9bFPVtKWSYaHtiUK1RnSkV-SBCiyl-Y-Dg-nnKmNVVbhFUqI_2kPw8u6K3FOif4HiCo5MEOq9godkdWtitG1HnhgFevRHAHjldeTRW8TabF_aDn4r5qxKjPs',
-    infoExtra: 'Gasto médio: ~R$ 50/pessoa',
-    deslocamentoProximo: '8 min de carro (3.5 km)',
+    categoriaCor: 'bg-secondary text-on-secondary',
+    horarioInicio: '11:30',
+    horarioFim: '12:45',
+    duracao: '1h15',
+    imagem: '/images/restaurantes/rest-ilha-verde.jpg',
+    infoExtra: 'Custo est.: R$ 60',
+    deslocamentoProximo: '~15 min de deslocamento',
   },
   {
-    id: 'parada-3',
-    nome: 'Morro das Antenas & Trilha Suave',
-    categoria: 'Aventura Leve',
-    categoriaCor: 'bg-surface-variant text-on-surface-variant',
-    horarioInicio: '14:30',
-    horarioFim: '16:30',
-    duracao: '2h00',
-    imagem:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBzh3GWTl75ee61pNKOa-CImFDGY_smHbs1m-Zm8b5FWsH-WXH77H99L8naoz8WZ9FcjK7cDJTw28XArdfi7xYiun-30yMIxTSOHtYVHa69UUI92bW2GbhiVjDjG3rWyYPM8Qwdk0TTfeVprHDQsML8n23vrAUuTKewK7bfdGyq9nUs2aAirSg-hmTWks3Ay-39uSsZdA8b49djUyXWwtLBfeUSz7jvrMoJafeiEduOj8KrCP8izlUJ',
-    infoExtra: 'Entrada Gratuita',
+    id: 'parada-orla',
+    nome: 'Pôr do sol na Orla Sebastião Miranda',
+    categoria: 'Orla',
+    categoriaCor: 'bg-primary text-on-primary',
+    horarioInicio: '17:00',
+    horarioFim: '18:30',
+    duracao: '1h30',
+    imagem: '/images/atrativos/atr-orla-sebastiao-miranda.jpg',
+    infoExtra: 'Gratuito',
   },
 ]

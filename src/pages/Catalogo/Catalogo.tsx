@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useCatalogo } from '../../hooks/useCatalogo'
 import { CardItem } from './CardItem'
+import { disponivelNoMes } from '../../lib/regrasConteudo'
 import type { Categoria } from '../../types'
 
 type Aba = 'locais' | 'hospedagem' | 'culinaria' | 'experiencias'
@@ -11,6 +12,8 @@ const abas: { valor: Aba; label: string }[] = [
   { valor: 'culinaria', label: 'Culinária' },
   { valor: 'experiencias', label: 'Experiências' },
 ]
+
+const mesAtual = new Date().getMonth() + 1
 
 export function Catalogo() {
   const { atrativos, negocios, restaurantes, hospedagem, carregando } = useCatalogo()
@@ -121,8 +124,8 @@ export function Catalogo() {
           </div>
           <h3 className="font-title-md text-title-md text-on-surface">Em breve</h3>
           <p className="font-body-md text-body-md text-on-surface-variant max-w-[280px]">
-            Ainda não existe uma associação formal de guias credenciados em Canaã dos Carajás.
-            Assim que houver passeios guiados verificados, eles aparecerão aqui.
+            Em breve: guias, barqueiros e passeios de barco verificados em Marabá.
+            Assim que forem cadastrados, eles aparecerão aqui.
           </p>
         </div>
       ) : (
@@ -140,6 +143,10 @@ export function Catalogo() {
                 descricaoCurta={item.descricaoCurta}
                 bairro={item.localizacao.bairro}
                 imagem={item.imagem}
+                creditoImagem={item.creditoImagem}
+                sazonalLabel={
+                  item.sazonalLabel && !disponivelNoMes(item, mesAtual) ? item.sazonalLabel : undefined
+                }
                 nota={item.nota}
                 avaliacoes={item.avaliacoes}
                 linkPara={

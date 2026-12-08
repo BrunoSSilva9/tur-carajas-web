@@ -1,0 +1,146 @@
+{
+  "_aviso": "Eventos reais de Marabá, com fonte (fonteUrl). Datas não confirmadas aparecem como \"a confirmar\" ou \"a anunciar\". Levantamento em 07/12/2026.",
+  "eventos": [
+    {
+      "id": "evt-natal-de-luz-espetaculo",
+      "nome": "Natal de Luz: espetáculo \"O encontro\"",
+      "categoria": "festas-fim-de-ano",
+      "descricaoCurta": "Espetáculo musical, teatral e de dança da Fundação Casa da Cultura, com alunos dos cursos de extensão e projeção na fachada do Museu.",
+      "dataLabel": "18 e 19 de dezembro",
+      "local": "Em frente ao Museu Francisco Coelho",
+      "gratuito": true,
+      "icone": "theater_comedy",
+      "imagem": "/images/eventos/evt-natal-de-luz-espetaculo.jpg",
+      "creditoImagem": "Foto: Prefeitura de Marabá",
+      "fonteUrl": "https://debatecarajas.com.br/arvore-de-40-metros-tera-dois-tuneis-de-luz-para-receber-visitantes-em-maraba/",
+      "programacao": [
+        {
+          "horario": "Noite",
+          "periodo": "18/12",
+          "titulo": "Natal de Luz — 1ª apresentação",
+          "local": "Praça Duque de Caxias, em frente ao Museu",
+          "descricao": "Espetáculo com o tema \"O encontro\", inspirado no encontro dos rios Tocantins e Itacaiúnas. Horário a confirmar.",
+          "tag": "Espetáculo",
+          "gratuito": true
+        },
+        {
+          "horario": "Noite",
+          "periodo": "19/12",
+          "titulo": "Natal de Luz — 2ª apresentação",
+          "local": "Praça Duque de Caxias, em frente ao Museu",
+          "descricao": "Segunda e última apresentação, com projeção na fachada do Museu Municipal. Horário a confirmar.",
+          "tag": "Espetáculo",
+          "gratuito": true
+        }
+      ]
+    },
+    {
+      "id": "evt-casinha-papai-noel",
+      "nome": "Casinha do Papai Noel e decoração de Natal",
+      "categoria": "festas-fim-de-ano",
+      "descricaoCurta": "O casal Noel chegou de barco pelo Rio Tocantins em 1º/12 e abriu a casinha no coreto da Praça Duque de Caxias. Árvores decoradas em vários núcleos da cidade.",
+      "dataLabel": "Dezembro de 2026",
+      "local": "Praça Duque de Caxias e outros núcleos",
+      "gratuito": true,
+      "icone": "park",
+      "imagem": "/images/eventos/evt-chegada-papai-noel-rio.jpg",
+      "creditoImagem": "Foto: Prefeitura de Marabá",
+      "fonteUrl": "https://debatecarajas.com.br/maraba-acende-luzes-de-natal-apos-chegada-do-papai-noel-pelo-rio-tocantins/",
+      "programacao": [
+        {
+          "horario": "Dez",
+          "periodo": "Todo o mês",
+          "titulo": "Casinha do Papai Noel",
+          "local": "Coreto da Praça Duque de Caxias",
+          "descricao": "Visita ao Papai Noel e fotos em meio à decoração de luzes.",
+          "tag": "Família",
+          "gratuito": true
+        },
+        {
+          "horario": "Dez",
+          "periodo": "Todo o mês",
+          "titulo": "Árvore de 40 m com túneis de luz",
+          "local": "Entrada da Marabá Pioneira",
+          "descricao": "Entre na árvore gigante e passe pelos dois túneis de luz.",
+          "tag": "Decoração",
+          "gratuito": true
+        },
+        {
+          "horario": "Dez",
+          "periodo": "Todo o mês",
+          "titulo": "Árvores nos núcleos",
+          "local": "Orla Encontro dos Rios (20 m); Praça da Liberdade, Praça do Maçom, Praça dos Sonhos, Rotatória do KM-6 e Rotatória de Morada Nova (12 m)",
+          "descricao": "Decoração descentralizada pela FCCM para todos os núcleos.",
+          "tag": "Decoração",
+          "gratuito": true
+        }
+      ]
+    },
+    {
+      "id": "evt-natal-de-luz-nucleos",
+      "nome": "Natal de Luz nos bairros",
+      "categoria": "festas-fim-de-ano",
+      "descricaoCurta": "Programação natalina itinerante com música, Papai Noel e entrega de brinquedos. Começou na Praça da Liberdade (5/12) e segue para São Félix e Nova Marabá.",
+      "dataLabel": "Dezembro · próximas datas a confirmar",
+      "local": "Praça da Liberdade, São Félix e Nova Marabá",
+      "gratuito": true,
+      "icone": "celebration",
+      "imagem": "/images/atrativos/atr-natal-praca-da-liberdade.jpg",
+      "creditoImagem": "Foto: Prefeitura de Marabá",
+      "fonteUrl": "https://maraba.pa.gov.br/natal-de-luz-liberdade/",
+      "programacao": [
+        {
+          "horario": "05/12",
+          "periodo": "Realizado",
+          "titulo": "Praça da Liberdade",
+          "local": "Praça da Liberdade",
+          "descricao": "Apresentações musicais, neve artificial, Papai e Mamãe Noel e distribuição de brinquedos.",
+          "tag": "Realizado",
+          "gratuito": true
+        },
+        {
+          "horario": "A confirmar",
+          "periodo": "Dezembro",
+          "titulo": "Núcleo São Félix",
+          "local": "São Félix",
+          "descricao": "Próxima parada do Natal de Luz nos bairros.",
+          "tag": "Em breve",
+          "gratuito": true
+        },
+        {
+          "horario": "A confirmar",
+          "periodo": "Dezembro",
+          "titulo": "Nova Marabá",
+          "local": "Nova Marabá",
+          "descricao": "Programação natalina no núcleo Nova Marabá.",
+          "tag": "Em breve",
+          "gratuito": true
+        }
+      ]
+    },
+    {
+      "id": "evt-reveillon-maraba",
+      "nome": "Réveillon de Marabá 2026/27",
+      "categoria": "festas-fim-de-ano",
+      "descricaoCurta": "Programação ainda não anunciada pela Prefeitura. Na virada anterior foram duas noites de shows nacionais (Joelma, Michele Andrade e Zezé Di Camargo) no Complexo Cultural do Santa Rosa, com mais de 40 mil pessoas na primeira noite.",
+      "dataLabel": "Programação a anunciar",
+      "local": "A anunciar (edição anterior: Complexo Cultural do Santa Rosa)",
+      "gratuito": true,
+      "icone": "celebration",
+      "imagem": "/images/eventos/evt-reveillon-maraba.jpg",
+      "creditoImagem": "Foto: Prefeitura de Marabá (Réveillon 2025/26)",
+      "fonteUrl": "https://maraba.pa.gov.br/reveillon-2026-primeira-noite-40mil-pessoas/",
+      "programacao": [
+        {
+          "horario": "A anunciar",
+          "periodo": "Datas a anunciar",
+          "titulo": "Shows da virada",
+          "local": "A anunciar",
+          "descricao": "Atrações e local ainda não divulgados pela Prefeitura de Marabá. Acompanhe os canais oficiais.",
+          "tag": "A anunciar",
+          "gratuito": true
+        }
+      ]
+    }
+  ]
+}

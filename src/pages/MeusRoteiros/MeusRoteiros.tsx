@@ -8,39 +8,36 @@ const roteiros = [
     id: 'r1',
     categoria: 'andamento' as Filtro,
     status: 'Em andamento • Hoje',
-    titulo: 'Fim de Semana Ecoturístico em Canaã',
-    tag: 'Ecoturismo & Aventura',
-    imagem:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuB5PW40pJrbqSbFU32r71MRMe1He6wltGc7IqUBwhZzT0gd_rY78MFzxnW_YV5l7ZEsAitSlqTjHQSXs2HOlAKr4Ux3YfDFzO86UBJDkh9BfvAQ2nYBRctS4tce6cYX0FG3rLCbrVWrtE_gFjNATwxZG5LQmb5oRQlSIPsufzrkVQBqahIm3wHMB53T6x8wDa7IzXIpElOCx2XK0J-70bXvYYkzOj6TOjH9n1VaiiBlo2VS0xUfjwGB',
+    titulo: 'Natal e História na Marabá Pioneira',
+    tag: 'Natal & Cultura',
+    imagem: '/images/atrativos/atr-natal-arvore-40m.jpg',
     metricas: [
-      { icone: 'schedule', label: '2 Dias' },
-      { icone: 'pin_drop', label: '6 Paradas' },
-      { icone: 'directions_car', label: '24 km' },
-      { icone: 'payments', label: '~R$ 120' },
+      { icone: 'schedule', label: '1 Dia' },
+      { icone: 'pin_drop', label: '4 Paradas' },
+      { icone: 'payments', label: '~R$ 60' },
     ],
-    criadoEm: 'Criado em 14 Set',
+    criadoEm: 'Criado hoje',
   },
   {
     id: 'r2',
     categoria: 'andamento' as Filtro,
     status: 'Planejado',
-    titulo: 'Circuito Rápido: Gastronomia & Pôr do Sol',
+    titulo: 'Circuito Rápido: Peixe de Rio & Pôr do Sol na Orla',
     metricas: [
-      { icone: 'timer', label: '5h30' },
+      { icone: 'timer', label: '4h' },
       { icone: 'pin_drop', label: '3 Paradas' },
-      { icone: 'near_me', label: '14 km' },
-      { icone: 'payments', label: '~R$ 80' },
+      { icone: 'payments', label: '~R$ 60' },
     ],
     criadoEm: 'Para o próximo sábado',
   },
   {
     id: 'r3',
     categoria: 'concluidos' as Filtro,
-    status: 'Concluído • Ago 2024',
-    titulo: 'Trilhas & Balneários de Verão',
+    status: 'Concluído • Jul 2026',
+    titulo: 'Temporada de Praias: Tucunaré & Orla',
     metricas: [
       { icone: 'schedule', label: '1 Dia' },
-      { icone: 'place', label: '4 Paradas' },
+      { icone: 'place', label: '3 Paradas' },
       { icone: 'done_all', label: '100% percorrido' },
     ],
     criadoEm: 'Avaliado em 5.0 estrelas',
@@ -75,7 +72,7 @@ export function MeusRoteiros() {
           </Link>
         </div>
         <p className="font-body-md text-body-md text-on-surface-variant">
-          Gerencie seus passeios salvos e históricos em Canaã
+          Seus passeios salvos e já feitos em Marabá
         </p>
       </section>
 

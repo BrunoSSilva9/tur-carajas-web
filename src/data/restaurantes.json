@@ -1,102 +1,122 @@
 [
   {
-    "id": "rest-conexao-espetaria",
-    "nome": "Conexão Espetaria",
+    "id": "rest-ilha-verde",
+    "nome": "Ilha Verde",
     "categoria": "gastronomia",
-    "descricaoCurta": "Melhor nota geral da cidade.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "",
-    "nota": 4.9,
-    "avaliacoes": 1785
+    "descricaoCurta": "Peixe na brasa e pratos regionais no núcleo histórico; o tucunaré assado é dos mais elogiados.",
+    "localizacao": {
+      "bairro": "Av. Mal. Deodoro · Marabá Pioneira"
+    },
+    "imagem": "/images/restaurantes/rest-ilha-verde.jpg",
+    "creditoImagem": "Foto: Restaurant Guru",
+    "fonteImagemUrl": "https://restaurantguru.com/Ilha-Verde-Maraba",
+    "nota": 4.2,
+    "avaliacoes": 864,
+    "interesses": [
+      "gastronomia-regional"
+    ],
+    "duracaoMin": 75,
+    "custoEstimado": 60,
+    "contatoWhatsapp": "5594991887524"
   },
   {
-    "id": "rest-valentins-buffet",
-    "nome": "valentins buffet",
+    "id": "rest-bambu",
+    "nome": "Restaurante Bambu",
     "categoria": "gastronomia",
-    "descricaoCurta": "Buffet elogiado.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "",
-    "nota": 5.0,
-    "avaliacoes": 30
+    "descricaoCurta": "Tradicional casa de peixes: peixe na telha com tucunaré, pescada, pirarucu ou dourada.",
+    "localizacao": {
+      "bairro": "R. Pedro Carneiro, 433 B · Cidade Nova"
+    },
+    "imagem": "/images/restaurantes/rest-bambu.jpg",
+    "creditoImagem": "Foto: Restaurant Guru",
+    "fonteImagemUrl": "https://restaurantguru.com/Bambu-Restaurante-Maraba",
+    "nota": 3.3,
+    "avaliacoes": 1319,
+    "interesses": [
+      "gastronomia-regional"
+    ],
+    "duracaoMin": 75,
+    "custoEstimado": 70
   },
   {
-    "id": "rest-sr-espetto",
-    "nome": "Sr. Espetto",
+    "id": "rest-peixe-e-cia",
+    "nome": "Peixe e Cia Vavazão",
     "categoria": "gastronomia",
-    "descricaoCurta": "Ambiente com música ao vivo.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "",
-    "nota": 4.8,
-    "avaliacoes": 11
-  },
-  {
-    "id": "rest-fogao-caipira",
-    "nome": "Fogão Caipira",
-    "categoria": "gastronomia",
-    "descricaoCurta": "Comida caseira, fogão a lenha.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "",
-    "nota": 4.7,
-    "avaliacoes": 50
-  },
-  {
-    "id": "rest-malbec",
-    "nome": "Malbec",
-    "categoria": "gastronomia",
-    "descricaoCurta": "Cardápio impresso, boa avaliação.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "",
-    "nota": 4.6,
-    "avaliacoes": 136
-  },
-  {
-    "id": "rest-parrilla",
-    "nome": "Parrilla Restaurante & Lounge",
-    "categoria": "gastronomia",
-    "descricaoCurta": "Buffet por quilo, só almoço, sem estacionamento.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "",
-    "nota": 4.6,
-    "avaliacoes": 548
-  },
-  {
-    "id": "rest-baluart",
-    "nome": "Restaurante Baluart",
-    "categoria": "gastronomia",
-    "descricaoCurta": "Ambiente familiar.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "",
-    "nota": 4.4,
-    "avaliacoes": 244
-  },
-  {
-    "id": "rest-tocantins",
-    "nome": "Restaurante Tocantins",
-    "categoria": "gastronomia",
-    "descricaoCurta": "Maior volume de avaliações da cidade.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "",
-    "nota": 4.3,
-    "avaliacoes": 1704
-  },
-  {
-    "id": "rest-vale-dos-carajas",
-    "nome": "Vale dos Carajás Restaurante",
-    "categoria": "gastronomia",
-    "descricaoCurta": "Ambiente climatizado.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "",
-    "nota": 4.3,
-    "avaliacoes": 28
-  },
-  {
-    "id": "rest-picanha-mania",
-    "nome": "Picanha Mania",
-    "categoria": "gastronomia",
-    "descricaoCurta": "Steakhouse/bar.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": "",
+    "descricaoCurta": "Peixe frito à beira do Itacaiúnas — o tucunaré frito é o carro-chefe.",
+    "localizacao": {
+      "bairro": "Av. Antônio Vilhena, 28"
+    },
+    "imagem": "/images/restaurantes/rest-peixe-e-cia.jpg",
+    "creditoImagem": "Foto: Restaurant Guru",
+    "fonteImagemUrl": "https://restaurantguru.com/Peixe-e-cia-Maraba",
     "nota": 4.0,
-    "avaliacoes": 1065
+    "avaliacoes": 532,
+    "interesses": [
+      "gastronomia-regional",
+      "orla-por-do-sol"
+    ],
+    "duracaoMin": 75,
+    "custoEstimado": 50,
+    "contatoWhatsapp": "5594984517618"
+  },
+  {
+    "id": "rest-orla-restaurante-sushi",
+    "nome": "Orla Restaurante e Sushi",
+    "categoria": "gastronomia",
+    "descricaoCurta": "Culinária japonesa e pratos variados pertinho da orla.",
+    "localizacao": {
+      "bairro": "Av. Getúlio Vargas, 210"
+    },
+    "imagem": "/images/restaurantes/rest-orla-restaurante-sushi.jpg",
+    "creditoImagem": "Foto: Restaurant Guru",
+    "fonteImagemUrl": "https://restaurantguru.com/Orla-restaurante-Maraba",
+    "nota": 4.6,
+    "avaliacoes": 1215,
+    "interesses": [
+      "orla-por-do-sol"
+    ],
+    "duracaoMin": 75,
+    "custoEstimado": 80,
+    "contatoWhatsapp": "5594991154572"
+  },
+  {
+    "id": "rest-budega-de-voinha",
+    "nome": "Budega de Voinha",
+    "categoria": "gastronomia",
+    "descricaoCurta": "Comida caseira com jeito de casa de vó, muito bem avaliada pelos clientes.",
+    "localizacao": {
+      "bairro": "Folha 32 · Nova Marabá"
+    },
+    "imagem": "/images/restaurantes/rest-budega-de-voinha.jpg",
+    "creditoImagem": "Foto: Restaurant Guru",
+    "fonteImagemUrl": "https://restaurantguru.com/Budega-de-Voinha-Maraba",
+    "nota": 5.0,
+    "avaliacoes": 110,
+    "interesses": [
+      "gastronomia-regional"
+    ],
+    "duracaoMin": 75,
+    "custoEstimado": 40,
+    "contatoWhatsapp": "5594984395105"
+  },
+  {
+    "id": "rest-famiglia-mingotti",
+    "nome": "Famiglia Mingotti Ristorante",
+    "categoria": "gastronomia",
+    "descricaoCurta": "Restaurante italiano com massas e pratos da casa.",
+    "localizacao": {
+      "bairro": "Av. Itacaiúnas, 1277"
+    },
+    "imagem": "/images/restaurantes/rest-famiglia-mingotti.jpg",
+    "creditoImagem": "Foto: Restaurant Guru",
+    "fonteImagemUrl": "https://restaurantguru.com/Famiglia-Mingotti-Ristorante-Maraba",
+    "nota": 4.8,
+    "avaliacoes": 27,
+    "interesses": [
+      "gastronomia-regional"
+    ],
+    "duracaoMin": 75,
+    "custoEstimado": 90,
+    "contatoWhatsapp": "5594992000080"
   }
 ]

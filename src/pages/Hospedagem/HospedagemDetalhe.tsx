@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import type { Hospedagem } from '../../types'
 import { buscarHospedagemPorId } from '../../services/hospedagemService'
+import { precoAPartirDe } from '../../lib/regrasConteudo'
+import { CreditoFoto } from '../../components/ui/CreditoFoto'
 
 export function HospedagemDetalhe() {
   const { id } = useParams<{ id: string }>()
@@ -38,6 +40,10 @@ export function HospedagemDetalhe() {
   const quarto = hospedagem.quartos?.find((item) => item.id === quartoSelecionado)
   const datasPreenchidas = Boolean(checkIn && checkOut)
   const pronto = Boolean(quarto) && datasPreenchidas
+  const precoMinimo = precoAPartirDe(hospedagem.quartos)
+  const linkWhatsapp = hospedagem.contatoWhatsapp
+    ? `https://wa.me/${hospedagem.contatoWhatsapp.replace(/\D/g, '')}`
+    : undefined
 
   return (
     <div className="flex flex-col w-full md:max-w-2xl md:mx-auto pb-32">
@@ -54,6 +60,13 @@ export function HospedagemDetalhe() {
       </div>
 
       <div className="px-margin flex flex-col gap-space-lg">
+        {hospedagem.imagem && (
+          <div className="relative h-52 w-full overflow-hidden rounded-2xl">
+            <img src={hospedagem.imagem} alt={hospedagem.nome} className="h-full w-full object-cover" />
+            <CreditoFoto credito={hospedagem.creditoImagem} />
+          </div>
+        )}
+
         {/* Identificação */}
         <div className="flex flex-col gap-space-xs">
           <div className="flex items-center gap-space-sm flex-wrap">
@@ -96,7 +109,7 @@ export function HospedagemDetalhe() {
             <div className="flex items-center justify-between">
               <h3 className="font-title-md text-title-md text-on-surface">Comodidades</h3>
               <span className="font-label-sm text-label-sm text-on-surface-variant">
-                exemplos comuns — a confirmar
+                segundo sites de reserva
               </span>
             </div>
             <div className="grid grid-cols-2 gap-2.5">
@@ -116,12 +129,23 @@ export function HospedagemDetalhe() {
         )}
 
         {/* Quartos */}
+        {precoMinimo === null && (
+          <div className="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm flex items-start gap-space-sm">
+            <span className="material-symbols-outlined text-[22px] text-primary">payments</span>
+            <div className="flex flex-col gap-1">
+              <h3 className="font-title-md text-title-md text-on-surface">Valores das diárias</h3>
+              <p className="font-body-sm text-body-sm text-on-surface-variant">
+                Consulte valores diretamente com a hospedagem.
+              </p>
+            </div>
+          </div>
+        )}
         {hospedagem.quartos && hospedagem.quartos.length > 0 && (
           <div className="flex flex-col gap-space-sm">
             <div>
               <h3 className="font-title-md text-title-md text-on-surface">Escolha sua acomodação</h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant">
-                Toque para selecionar o quarto desejado — preços de exemplo, a confirmar
+                Toque para selecionar o quarto desejado — valores sujeitos a alteração
               </p>
             </div>
             <div className="flex flex-col gap-space-sm">
@@ -160,7 +184,7 @@ export function HospedagemDetalhe() {
                     </div>
                     <div className="mt-space-sm pt-space-sm border-t border-outline-variant/30">
                       <span className="font-body-sm text-body-sm text-on-surface-variant block">
-                        Diária (exemplo)
+                        Diária
                       </span>
                       <div className="flex items-baseline gap-1">
                         <span className="font-headline-sm text-headline-sm text-on-surface font-bold">
@@ -205,34 +229,38 @@ export function HospedagemDetalhe() {
       {/* Barra de ação fixa */}
       <div className="fixed bottom-0 inset-x-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.06)] pb-safe">
         <div className="px-margin py-3 flex items-center justify-between max-w-lg mx-auto gap-space-sm">
-          <div className="flex flex-col min-w-0">
-            <span className="font-body-sm text-body-sm text-on-surface-variant">
-              {quarto ? 'Valor selecionado' : 'A partir de'}
-            </span>
-            <div className="flex items-baseline gap-1">
-              <span className="font-headline-sm text-headline-sm text-on-surface font-bold">
-                R${' '}
-                {quarto
-                  ? quarto.precoNoite
-                  : Math.min(...(hospedagem.quartos?.map((q) => q.precoNoite) ?? [0]))}
-              </span>
-              <span className="font-body-sm text-body-sm text-on-surface-variant">/ noite</span>
+          {precoMinimo === null ? (
+            <div className="flex flex-col min-w-0">
+              <span className="font-body-sm text-body-sm text-on-surface-variant">Diárias</span>
+              <span className="font-title-md text-title-md text-on-surface font-bold">Consultar valores</span>
             </div>
-            <span className="font-label-sm text-label-sm text-secondary font-semibold">
-              {pronto ? 'Contato via WhatsApp em breve' : 'Selecione datas e quarto'}
-            </span>
-          </div>
-          <button
-            type="button"
-            disabled
-            title="Contato via WhatsApp ainda não disponível para esta hospedagem"
-            className="shrink-0 bg-surface-variant text-on-surface-variant/50 cursor-not-allowed font-label-lg text-label-lg font-bold px-6 py-3 rounded-xl flex items-center gap-1.5"
-          >
-            <span className="material-symbols-outlined text-[18px]">
-              {pronto ? 'chat' : 'lock'}
-            </span>
-            <span>{pronto ? 'Reservar (em breve)' : 'Reservar'}</span>
-          </button>
+          ) : (
+            <div className="flex flex-col min-w-0">
+              <span className="font-body-sm text-body-sm text-on-surface-variant">
+                {quarto ? 'Valor selecionado' : 'A partir de'}
+              </span>
+              <div className="flex items-baseline gap-1">
+                <span className="font-headline-sm text-headline-sm text-on-surface font-bold">
+                  R$ {quarto ? quarto.precoNoite : precoMinimo}
+                </span>
+                <span className="font-body-sm text-body-sm text-on-surface-variant">/ noite</span>
+              </div>
+              <span className="font-label-sm text-label-sm text-secondary font-semibold">
+                {pronto ? 'Fale com a hospedagem para reservar' : 'Selecione datas e quarto'}
+              </span>
+            </div>
+          )}
+          {linkWhatsapp && (
+            <a
+              href={linkWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 bg-primary text-on-primary font-label-lg text-label-lg font-bold px-6 py-3 rounded-xl flex items-center gap-1.5 active:scale-95 transition-transform"
+            >
+              <span className="material-symbols-outlined text-[18px]">chat</span>
+              <span>Contato</span>
+            </a>
+          )}
         </div>
       </div>
     </div>

@@ -1,105 +1,56 @@
 {
-  "_aviso": "Nome, nota e número de avaliações são reais (pesquisa Google Places). Os campos 'amenidades', 'quartos' e 'precoNoite' são PLACEHOLDER — comodidades genéricas plausíveis e preços de exemplo para uma cidade do interior do Pará, ainda sem confirmação real. Substituir quando houver dados confirmados diretamente com cada hospedagem.",
+  "_aviso": "Dados de hospedagens de Marabá levantados em fontes públicas (Kayak, Booking, Decolar, guias de viagem) em 07/12/2026. Preços e quartos não são exibidos por falta de fonte confirmada — o app orienta o visitante a consultar a hospedagem.",
   "hospedagem": [
     {
-      "id": "hosp-marrithe-golden",
-      "nome": "Marrithe Golden Hotel",
+      "id": "hosp-golden-ville",
+      "nome": "Golden Ville Hotel",
       "categoria": "hospedagem",
-      "descricaoCurta": "Alto padrão, instalações novas.",
-      "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-      "imagem": "",
-      "nota": 4.5,
-      "avaliacoes": 42
-    },
-    {
-      "id": "hosp-domus-palmeiras",
-      "nome": "Domus Hotel Palmeiras",
-      "categoria": "hospedagem",
-      "descricaoCurta": "Rede Domus.",
-      "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-      "imagem": "",
-      "nota": 4.5,
-      "avaliacoes": 39
-    },
-    {
-      "id": "hosp-araguaia",
-      "nome": "Hotel Araguaia",
-      "categoria": "hospedagem",
-      "descricaoCurta": "Bom café da manhã.",
-      "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-      "imagem": "",
-      "nota": 4.5,
-      "avaliacoes": 49
-    },
-    {
-      "id": "hosp-mirante",
-      "nome": "Mirante Hotel",
-      "categoria": "hospedagem",
-      "descricaoCurta": "Citado nas avaliações como o de melhor custo-benefício da cidade.",
-      "descricaoCompleta": "Hospedagem no centro de Canaã dos Carajás, referência de custo-benefício segundo avaliações de hóspedes. Estrutura voltada tanto a quem viaja a trabalho quanto a visitantes.",
-      "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-      "imagem": "",
-      "nota": 4.4,
-      "avaliacoes": 191,
+      "descricaoCurta": "Hotel na Transamazônica, a cerca de 1 km do centro, com restaurante e bar.",
+      "descricaoCompleta": "Quartos com ar-condicionado e Wi-Fi, recepção 24 horas, bar e restaurante. Bem avaliado em sites de reserva.",
+      "localizacao": {
+        "bairro": "BR-230 (Transamazônica) · Nova Marabá"
+      },
+      "imagem": "/images/hospedagem/hosp-golden-ville.jpg",
+      "creditoImagem": "Foto: KAYAK",
+      "fonteImagemUrl": "https://www.kayak.com/Maraba-Hotels-Golden-Ville-Hotel.488144.ksp",
       "amenidades": [
         "Wi-Fi",
-        "Café da manhã incluso",
-        "Estacionamento",
         "Ar-condicionado",
         "Recepção 24h",
-        "TV a cabo"
-      ],
-      "quartos": [
-        {
-          "id": "quarto-standard",
-          "nome": "Quarto Standard",
-          "capacidade": "Até 2 pessoas",
-          "tamanhoM2": 18,
-          "precoNoite": 150
-        },
-        {
-          "id": "quarto-casal-superior",
-          "nome": "Quarto Casal Superior",
-          "capacidade": "Até 3 pessoas",
-          "tamanhoM2": 22,
-          "precoNoite": 190
-        }
+        "Bar",
+        "Restaurante",
+        "Café da manhã"
       ]
     },
     {
-      "id": "hosp-vila-da-mata",
-      "nome": "Pousada Vila da Mata",
+      "id": "hosp-del-principe",
+      "nome": "Hotel del Príncipe",
       "categoria": "hospedagem",
-      "descricaoCurta": "Única pousada com perfil claramente voltado a lazer/turismo na cidade.",
-      "descricaoCompleta": "Pousada em Canaã dos Carajás com perfil voltado a visitantes e turistas — diferencial em uma cidade onde a maioria dos hotéis atende principalmente hóspedes a trabalho ligados à mineração.",
-      "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-      "imagem": "",
-      "nota": 4.3,
-      "avaliacoes": 225,
-      "amenidades": [
-        "Wi-Fi",
-        "Café da manhã incluso",
-        "Estacionamento",
-        "Ar-condicionado",
-        "Área de convivência",
-        "Aceita pets (sob consulta)"
-      ],
-      "quartos": [
-        {
-          "id": "quarto-simples",
-          "nome": "Quarto Simples",
-          "capacidade": "Até 2 pessoas",
-          "tamanhoM2": 16,
-          "precoNoite": 130
-        },
-        {
-          "id": "quarto-familia",
-          "nome": "Quarto Família",
-          "capacidade": "Até 4 pessoas",
-          "tamanhoM2": 26,
-          "precoNoite": 210
-        }
-      ]
+      "descricaoCurta": "Hotel bem avaliado em sites de reserva, na Rua Marechal Rondon.",
+      "localizacao": {
+        "bairro": "Rua Marechal Rondon, 95"
+      },
+      "imagem": ""
+    },
+    {
+      "id": "hosp-itacaiunas",
+      "nome": "Itacaiunas Hotel",
+      "categoria": "hospedagem",
+      "descricaoCurta": "Hotel na Nova Marabá, entre os mais bem avaliados da cidade em sites de reserva.",
+      "localizacao": {
+        "bairro": "Folha 30 · Nova Marabá"
+      },
+      "imagem": ""
+    },
+    {
+      "id": "hosp-augusto-palace",
+      "nome": "Augusto Palace Hotel",
+      "categoria": "hospedagem",
+      "descricaoCurta": "Hotel às margens da Rodovia Transamazônica.",
+      "localizacao": {
+        "bairro": "Rodovia Transamazônica"
+      },
+      "imagem": ""
     }
   ]
 }

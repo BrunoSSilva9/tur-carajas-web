@@ -1,10 +1,14 @@
 [
   {
-    "id": "neg-mercado-municipal-feira",
-    "nome": "Mercado Municipal e Feira do Produtor Clarindo Moraes da Silva",
+    "id": "neg-boxes-praca-duque-de-caxias",
+    "nome": "Boxes de comidas da Praça Duque de Caxias",
     "categoria": "comercio",
-    "descricaoCurta": "161 boxes (86 Feira do Produtor + 75 Mercado), reinaugurado em jun/2026 após reforma de R$ 6,1 milhões, ~170 permissionários, ~320 empregos diretos, ambiente climatizado.",
-    "localizacao": { "bairro": "Canaã dos Carajás, PA" },
-    "imagem": ""
+    "descricaoCurta": "Boxes de vendas de comidas e lanches na praça histórica da Marabá Pioneira — vitrine para pequenos empreendedores locais.",
+    "localizacao": {
+      "bairro": "Rua 5 de Abril · Marabá Pioneira"
+    },
+    "imagem": "/images/atrativos/atr-praca-duque-de-caxias.jpg",
+    "creditoImagem": "Foto: SEMTUR Marabá",
+    "fonteImagemUrl": "https://semtur.maraba.pa.gov.br/pontos-turisticos/praca-duque-de-caxias/"
   }
 ]
