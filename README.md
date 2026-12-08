@@ -62,6 +62,7 @@ Todas as fotos de terceiros mostram o crédito sobre a imagem no app. A lista co
 - **Wikimedia Commons**: Túllio F (CC BY-SA 4.0) e Hallel (domínio público).
 - **Restaurant Guru**: fotos, notas e endereços dos restaurantes.
 - **KAYAK**: foto do Golden Ville Hotel.
+- **Trip.com**: fotos do Hotel del Príncipe, do Itacaiunas Hotel e do Augusto Palace Hotel.
 
 ## Convenção de branches
 

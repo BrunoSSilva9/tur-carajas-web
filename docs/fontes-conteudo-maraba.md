@@ -20,3 +20,4 @@
 | atrativos/atr-natal-casinha-papai-noel.jpg, atr-natal-praca-da-liberdade.jpg, eventos/evt-chegada-papai-noel-rio.jpg, eventos/evt-natal-de-luz-espetaculo.jpg, eventos/evt-reveillon-maraba.jpg | Prefeitura de Marabá | maraba.pa.gov.br |
 | restaurantes/*.jpg | Restaurant Guru | restaurantguru.com |
 | hospedagem/hosp-golden-ville.jpg | KAYAK | kayak.com |
+| hospedagem/hosp-del-principe.jpg, hosp-itacaiunas.jpg, hosp-augusto-palace.jpg | Trip.com | trip.com |

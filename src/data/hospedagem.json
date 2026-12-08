@@ -30,7 +30,9 @@
       "localizacao": {
         "bairro": "Rua Marechal Rondon, 95"
       },
-      "imagem": ""
+      "imagem": "/images/hospedagem/hosp-del-principe.jpg",
+      "creditoImagem": "Foto: Trip.com",
+      "fonteImagemUrl": "https://ph.trip.com/hotels/maraba-hotel-detail-7150693/hotel-del-prncipe"
     },
     {
       "id": "hosp-itacaiunas",
@@ -40,7 +42,9 @@
       "localizacao": {
         "bairro": "Folha 30 · Nova Marabá"
       },
-      "imagem": ""
+      "imagem": "/images/hospedagem/hosp-itacaiunas.jpg",
+      "creditoImagem": "Foto: Trip.com",
+      "fonteImagemUrl": "https://ph.trip.com/hotels/maraba-hotel-detail-7152580/itacainas-hotel"
     },
     {
       "id": "hosp-augusto-palace",
@@ -50,7 +54,9 @@
       "localizacao": {
         "bairro": "Rodovia Transamazônica"
       },
-      "imagem": ""
+      "imagem": "/images/hospedagem/hosp-augusto-palace.jpg",
+      "creditoImagem": "Foto: Trip.com",
+      "fonteImagemUrl": "https://ph.trip.com/hotels/maraba-hotel-detail-3661712/augusto-palace-hotel"
     }
   ]
 }
