@@ -79,7 +79,7 @@ export function Home() {
               <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
             </Link>
           </div>
-          <div className="flex gap-space-sm overflow-x-auto no-scrollbar snap-x pb-1 -mx-margin px-margin">
+          <div className="flex gap-space-sm overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-px-margin pb-1 -mx-margin px-margin">
             {natal.map((item) => (
               <Link
                 to="/catalogo"
