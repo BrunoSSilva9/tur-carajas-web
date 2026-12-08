@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useCatalogo } from '../../hooks/useCatalogo'
 import { CardItem } from './CardItem'
+import { categoriaInfo } from './categoriaInfo'
 import { disponivelNoMes } from '../../lib/regrasConteudo'
 import type { Categoria } from '../../types'
 
@@ -110,7 +111,7 @@ export function Catalogo() {
                     : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high'
                 }`}
               >
-                {categoria === 'praca-parque' ? 'Praças & Parques' : categoria} ({quantidade})
+                {categoriaInfo[categoria].label} ({quantidade})
               </button>
             )
           })}

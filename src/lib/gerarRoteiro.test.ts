@@ -129,6 +129,55 @@ test('no empate de afinidade, prefere o item com foto', () => {
   assert.equal(r.paradas[0].id, 'com-foto')
 })
 
+test('cada interesse escolhido aparece em alguma parada quando há vagas', () => {
+  const r = gerarRoteiro(
+    resposta({ duracao: 'meio-dia', interesses: ['historia-ferrovia', 'natal-eventos', 'fotografia'] }),
+    atrativos,
+    restaurantes,
+    HOJE,
+  )
+  const ids = r.paradas.map((p) => p.id)
+  assert.ok(ids.includes('a-natal'), ids.join(','))
+  assert.ok(ids.includes('a-foto'), ids.join(','))
+  assert.ok(ids.some((id) => id === 'a-historia' || id === 'a-museu'), ids.join(','))
+})
+
+test('item sem foto só vence se casar mais interesses que o concorrente com foto por 2 ou mais', () => {
+  const lista = [
+    item('sem-foto-2', ['orla-por-do-sol', 'natal-eventos'], 0),
+    item('com-foto-1', ['orla-por-do-sol'], 0, { imagem: '/x.jpg' }),
+  ]
+  const r = gerarRoteiro(resposta({ interesses: ['orla-por-do-sol', 'natal-eventos'] }), lista, [], HOJE)
+  assert.equal(r.paradas[0].id, 'com-foto-1')
+})
+
+const natalNoite = [
+  item('n-arvore', ['natal-eventos'], 0, { destaqueNatal: true, imagem: '/x.jpg' }),
+  item('n-praca', ['natal-eventos', 'orla-por-do-sol'], 0, { imagem: '/x.jpg' }),
+]
+
+test('pontos de Natal vão para o fim do dia e começam às 18h ou depois', () => {
+  const r = gerarRoteiro(resposta({ interesses: ['natal-eventos'] }), natalNoite, [], HOJE)
+  const ultima = r.paradas[r.paradas.length - 1]
+  assert.equal(ultima.id, 'n-arvore')
+  assert.ok(ultima.horarioInicio >= '18:00', ultima.horarioInicio)
+  assert.equal(r.paradas[0].horarioFim < ultima.horarioInicio, true)
+})
+
+test('com almoço, o Natal fica à noite e o almoço continua no meio do dia', () => {
+  const r = gerarRoteiro(
+    resposta({ duracao: 'dia-inteiro', interesses: ['natal-eventos'] }),
+    [...atrativos, ...natalNoite],
+    restaurantes,
+    HOJE,
+  )
+  const arvore = r.paradas.find((p) => p.id === 'n-arvore')!
+  const almoco = r.paradas.find((p) => idsRestaurantes.has(p.id))!
+  assert.ok(arvore.horarioInicio >= '18:00')
+  assert.ok(almoco.horarioInicio >= '11:30' && almoco.horarioInicio < '13:00', almoco.horarioInicio)
+  assert.equal(r.paradas[r.paradas.length - 1].id, 'n-arvore')
+})
+
 test('fim-de-semana gera dias=2 e paradas com dia 1 e 2', () => {
   const r = gerarRoteiro(resposta({ duracao: 'fim-de-semana' }), atrativos, restaurantes, HOJE)
   assert.equal(r.dias, 2)

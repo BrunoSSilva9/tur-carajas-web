@@ -19,6 +19,7 @@ const ATRATIVOS_POR_DIA: Record<Duracao, number> = {
 const INICIO_DIA = 9 * 60
 const HORA_ALMOCO = 11 * 60 + 30
 const DESLOCAMENTO_MIN = 30
+const HORA_LUZES_NATAL = 18 * 60
 
 const categoriaVisual: Record<Categoria, { label: string; cor: string }> = {
   natureza: { label: 'Natureza', cor: 'bg-primary text-on-primary' },
@@ -44,25 +45,39 @@ export function formatarDuracao(minutos: number): string {
   return m === 0 ? `${h}h` : `${h}h${String(m).padStart(2, '0')}`
 }
 
-/** Ordena por afinidade com os interesses e depois pela nota; respeita o orçamento,
- * relaxando-o (pelos mais baratos) quando faltam opções. */
+/** Escolhe os itens um a um, priorizando os que cobrem interesses ainda não atendidos
+ * (para cada interesse marcado aparecer no roteiro); itens sem foto perdem um ponto.
+ * Respeita o orçamento e o relaxa (pelos mais baratos) quando faltam opções. */
 function selecionar(itens: ConteudoBase[], resposta: RespostaQuestionario, quantidade: number): ConteudoBase[] {
   const teto = TETO_ORCAMENTO[resposta.orcamento]
-  const pontuacao = (item: ConteudoBase) =>
-    (item.interesses ?? []).filter((i) => resposta.interesses.includes(i)).length
-  const ordenar = (lista: ConteudoBase[]) =>
-    [...lista].sort(
-      (a, b) =>
-        pontuacao(b) - pontuacao(a) ||
-        Number(Boolean(b.imagem)) - Number(Boolean(a.imagem)) ||
-        (b.nota ?? 0) - (a.nota ?? 0),
-    )
+  const casa = (item: ConteudoBase) => (item.interesses ?? []).filter((i) => resposta.interesses.includes(i))
 
-  const dentro = ordenar(itens.filter((item) => (item.custoEstimado ?? 0) <= teto))
-  const fora = [...itens.filter((item) => (item.custoEstimado ?? 0) > teto)].sort(
-    (a, b) => (a.custoEstimado ?? 0) - (b.custoEstimado ?? 0),
-  )
-  return [...dentro, ...fora].slice(0, quantidade)
+  const restantes = itens.filter((item) => (item.custoEstimado ?? 0) <= teto)
+  const escolhidos: ConteudoBase[] = []
+  const cobertos = new Set<string>()
+  while (escolhidos.length < quantidade && restantes.length > 0) {
+    const valor = (item: ConteudoBase) =>
+      casa(item).filter((i) => !cobertos.has(i)).length - (item.imagem ? 0 : 1)
+    let melhor = 0
+    for (let i = 1; i < restantes.length; i++) {
+      const a = restantes[i]
+      const b = restantes[melhor]
+      const diferenca =
+        valor(a) - valor(b) ||
+        Number(Boolean(a.imagem)) - Number(Boolean(b.imagem)) ||
+        casa(a).length - casa(b).length ||
+        (a.nota ?? 0) - (b.nota ?? 0)
+      if (diferenca > 0) melhor = i
+    }
+    const [escolhido] = restantes.splice(melhor, 1)
+    casa(escolhido).forEach((i) => cobertos.add(i))
+    escolhidos.push(escolhido)
+  }
+
+  const fora = itens
+    .filter((item) => (item.custoEstimado ?? 0) > teto)
+    .sort((a, b) => (a.custoEstimado ?? 0) - (b.custoEstimado ?? 0))
+  return [...escolhidos, ...fora].slice(0, quantidade)
 }
 
 export function gerarRoteiro(
@@ -92,11 +107,14 @@ export function gerarRoteiro(
 
   for (let dia = 1; dia <= dias; dia++) {
     const doDia = atrativosEscolhidos.slice((dia - 1) * porDia, dia * porDia)
+    // Pontos de Natal ficam para o fim do dia: as luzes só acendem à noite.
+    const natal = doDia.filter((item) => item.destaqueNatal)
+    const outros = doDia.filter((item) => !item.destaqueNatal)
     const almoco: ConteudoBase | undefined = restaurantesEscolhidos[dia - 1]
     const sequencia: ConteudoBase[] = []
     let relogio = INICIO_DIA
     let almocoPendente: ConteudoBase | undefined = almoco
-    for (const item of doDia) {
+    for (const item of outros) {
       if (almocoPendente && relogio >= HORA_ALMOCO) {
         sequencia.push(almocoPendente)
         relogio += (almocoPendente.duracaoMin ?? 0) + DESLOCAMENTO_MIN
@@ -106,9 +124,21 @@ export function gerarRoteiro(
       relogio += (item.duracaoMin ?? 0) + DESLOCAMENTO_MIN
     }
     if (almocoPendente) sequencia.push(almocoPendente)
+    sequencia.push(...natal)
 
-    relogio = INICIO_DIA
+    // Sem almoço, o dia inteiro desliza para a tarde e termina nas luzes de Natal.
+    const tempoAntesDoNatal = sequencia
+      .slice(0, sequencia.length - natal.length)
+      .reduce((total, item) => total + (item.duracaoMin ?? 0) + DESLOCAMENTO_MIN, 0)
+    relogio =
+      natal.length > 0 && !almoco ? Math.max(INICIO_DIA, HORA_LUZES_NATAL - tempoAntesDoNatal) : INICIO_DIA
+
     sequencia.forEach((item, indice) => {
+      if (item.destaqueNatal && relogio < HORA_LUZES_NATAL) {
+        relogio = HORA_LUZES_NATAL
+        const anterior = paradas[paradas.length - 1]
+        if (indice > 0 && anterior) anterior.deslocamentoProximo = 'Pausa livre · as luzes de Natal acendem às 18h'
+      }
       const duracao = item.duracaoMin ?? 0
       const custo = item.custoEstimado ?? 0
       const ultima = indice === sequencia.length - 1
@@ -116,8 +146,8 @@ export function gerarRoteiro(
       paradas.push({
         id: item.id,
         nome: item.nome,
-        categoria: visual.label,
-        categoriaCor: visual.cor,
+        categoria: item.destaqueNatal ? 'Natal' : visual.label,
+        categoriaCor: item.destaqueNatal ? 'bg-secondary-container text-on-secondary-container' : visual.cor,
         horarioInicio: hhmm(relogio),
         horarioFim: hhmm(relogio + duracao),
         duracao: formatarDuracao(duracao),
