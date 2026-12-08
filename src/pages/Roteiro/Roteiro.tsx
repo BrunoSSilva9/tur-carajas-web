@@ -6,6 +6,7 @@ import type { Parada } from './tipos'
 import { listarAtrativos } from '../../services/atrativosService'
 import { listarRestaurantes } from '../../services/restaurantesService'
 import { formatarDuracao, gerarRoteiro, type RoteiroGerado } from '../../lib/gerarRoteiro'
+import { textoCompartilhamento, urlRotaGoogleMaps } from '../../lib/compartilhar'
 
 export function Roteiro() {
   const { roteiroGerado, aplicarSugestao, resposta } = useQuestionarioStore()
@@ -13,6 +14,32 @@ export function Roteiro() {
   const [resumo, setResumo] = useState<Omit<RoteiroGerado, 'paradas'> | null>(null)
   const [modalAberto, setModalAberto] = useState(false)
   const [salvo, setSalvo] = useState(false)
+  const [aviso, setAviso] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!aviso) return
+    const timer = setTimeout(() => setAviso(null), 3500)
+    return () => clearTimeout(timer)
+  }, [aviso])
+
+  async function compartilhar() {
+    const texto = textoCompartilhamento(paradas)
+    const url = urlRotaGoogleMaps(paradas)
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'Meu roteiro em Marabá', text: `${texto}
+
+Rota no mapa: ${url}` })
+        return
+      }
+      await navigator.clipboard.writeText(`${texto}
+
+Rota no mapa: ${url}`)
+      setAviso('Roteiro copiado! Cole no WhatsApp para compartilhar.')
+    } catch {
+      // usuário cancelou o compartilhamento
+    }
+  }
 
   useEffect(() => {
     if (!roteiroGerado) return
@@ -45,6 +72,7 @@ export function Roteiro() {
             <button
               aria-label="Compartilhar roteiro"
               type="button"
+              onClick={compartilhar}
               className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-transform active:scale-95"
             >
               <span className="material-symbols-outlined text-[20px]">share</span>
@@ -197,13 +225,15 @@ export function Roteiro() {
 
       <div className="sticky bottom-20 z-40 pt-2">
         <div className="bg-surface-container-lowest/95 backdrop-blur-md p-space-sm rounded-2xl shadow-xl space-y-2">
-          <button
-            type="button"
+          <a
+            href={paradas.length > 0 ? urlRotaGoogleMaps(paradas) : undefined}
+            target="_blank"
+            rel="noopener noreferrer"
             className="w-full h-12 rounded-lg bg-primary hover:bg-primary-container text-on-primary flex items-center justify-center gap-2 font-label-lg text-label-lg transition-transform active:scale-[0.98] shadow-md"
           >
             <span className="material-symbols-outlined text-[20px]">map</span>
-            Ver rota completa no GPS / Mapa
-          </button>
+            Ver rota no Google Maps
+          </a>
           <div className="flex items-center justify-between gap-space-sm">
             <button
               type="button"
@@ -215,15 +245,25 @@ export function Roteiro() {
             </button>
             <button
               type="button"
-              title="Salvar Offline"
+              onClick={compartilhar}
               className="h-10 px-4 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md flex items-center justify-center gap-1 transition-colors"
             >
-              <span className="material-symbols-outlined text-[18px]">download_for_offline</span>
-              Offline
+              <span className="material-symbols-outlined text-[18px]">share</span>
+              Compartilhar
             </button>
           </div>
         </div>
       </div>
+
+      {aviso && (
+        <div
+          role="status"
+          className="fixed bottom-28 inset-x-margin z-50 mx-auto max-w-sm rounded-xl bg-inverse-surface px-space-md py-space-sm text-center font-body-sm text-body-sm text-inverse-on-surface shadow-lg"
+          onClick={() => setAviso(null)}
+        >
+          {aviso}
+        </div>
+      )}
 
       {modalAberto && (
         <AjustarParadasModal

@@ -17,9 +17,9 @@ interface SugestaoRapida {
 
 const sugestoes: SugestaoRapida[] = [
   {
-    nome: 'Natal na Marabá Pioneira',
-    descricao: 'Árvore de 40 m, Casinha do Papai Noel e a Praça São Félix',
-    tempo: '3h10',
+    nome: 'Noite de Natal em Marabá',
+    descricao: 'Árvore de 40 m, Casinha do Papai Noel e Natal de Luz na Praça da Liberdade',
+    tempo: '3h05',
     preco: 'Gratuito',
     categoria: 'Natal',
     categoriaClasse: 'bg-secondary text-on-secondary',
@@ -30,7 +30,7 @@ const sugestoes: SugestaoRapida[] = [
   },
   {
     nome: 'Pôr do Sol & Gastronomia',
-    descricao: 'Orla do Tocantins, ponte rodoferroviária e almoço com peixe de rio',
+    descricao: 'Orla do Tocantins, Praça Duque de Caxias e almoço com peixe de rio',
     tempo: '5h30',
     preco: 'R$ 50',
     categoria: 'Orla & Sabores',

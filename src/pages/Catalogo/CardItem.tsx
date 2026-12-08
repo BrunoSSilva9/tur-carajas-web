@@ -1,58 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Categoria } from '../../types'
+import { categoriaInfo } from './categoriaInfo'
 import { CreditoFoto } from '../../components/ui/CreditoFoto'
 
-const categoriaInfo: Record<Categoria, { label: string; icone: string; classeBadge: string; classePlaceholder: string }> = {
-  natureza: {
-    label: 'Natureza',
-    icone: 'forest',
-    classeBadge: 'bg-primary text-on-primary',
-    classePlaceholder: 'from-primary/70 to-primary-container/70 text-on-primary',
-  },
-  'praca-parque': {
-    label: 'Praça / Parque',
-    icone: 'park',
-    classeBadge: 'bg-primary-container text-on-primary-container',
-    classePlaceholder: 'from-primary-container/70 to-primary-fixed/70 text-on-primary-container',
-  },
-  cultura: {
-    label: 'Cultura',
-    icone: 'festival',
-    classeBadge: 'bg-tertiary text-on-tertiary',
-    classePlaceholder: 'from-tertiary/70 to-tertiary-container/70 text-on-tertiary',
-  },
-  gastronomia: {
-    label: 'Gastronomia',
-    icone: 'restaurant',
-    classeBadge: 'bg-secondary text-on-secondary',
-    classePlaceholder: 'from-secondary/70 to-secondary-container/70 text-on-secondary',
-  },
-  hospedagem: {
-    label: 'Hospedagem',
-    icone: 'hotel',
-    classeBadge: 'bg-secondary-container text-on-secondary-container',
-    classePlaceholder: 'from-secondary-container/70 to-secondary-fixed/70 text-on-secondary-container',
-  },
-  artesanato: {
-    label: 'Artesanato',
-    icone: 'palette',
-    classeBadge: 'bg-tertiary text-on-tertiary',
-    classePlaceholder: 'from-tertiary/70 to-tertiary-container/70 text-on-tertiary',
-  },
-  agricultura: {
-    label: 'Agricultura',
-    icone: 'agriculture',
-    classeBadge: 'bg-primary text-on-primary',
-    classePlaceholder: 'from-primary/70 to-primary-container/70 text-on-primary',
-  },
-  comercio: {
-    label: 'Comércio Local',
-    icone: 'storefront',
-    classeBadge: 'bg-tertiary text-on-tertiary',
-    classePlaceholder: 'from-tertiary/70 to-tertiary-container/70 text-on-tertiary',
-  },
-}
 
 interface CardItemProps {
   nome: string
@@ -104,16 +55,6 @@ export function CardItem({
         )}
 
         <div className="absolute top-space-sm right-space-sm flex items-center gap-1.5">
-          {linkPara && (
-            <button
-              aria-label={`Adicionar ${nome} ao roteiro`}
-              type="button"
-              title="Adicionar ao roteiro"
-              className="w-9 h-9 rounded-full bg-surface-container-lowest/90 text-primary hover:bg-surface-container-high flex items-center justify-center transition-all active:scale-90 shadow-sm"
-            >
-              <span className="material-symbols-outlined text-[20px] font-bold">add</span>
-            </button>
-          )}
           <button
             aria-label={favoritado ? `Remover ${nome} dos favoritos` : `Salvar ${nome}`}
             type="button"

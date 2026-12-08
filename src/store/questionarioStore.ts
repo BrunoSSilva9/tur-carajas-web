@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { createJSONStorage, persist } from 'zustand/middleware'
 import type {
   Companhia,
   Duracao,
@@ -34,7 +35,10 @@ const estadoInicial: RespostaQuestionario = {
   nivelCaminhada: 'leve',
 }
 
-export const useQuestionarioStore = create<QuestionarioState>((set) => ({
+// Salvo no navegador: recarregar a página não apaga as respostas nem o roteiro.
+export const useQuestionarioStore = create<QuestionarioState>()(
+  persist(
+    (set) => ({
   resposta: estadoInicial,
   roteiroGerado: false,
   setDuracao: (duracao) => set((state) => ({ resposta: { ...state.resposta, duracao } })),
@@ -60,4 +64,11 @@ export const useQuestionarioStore = create<QuestionarioState>((set) => ({
   aplicarSugestao: (parcial) =>
     set((state) => ({ resposta: { ...state.resposta, ...parcial }, roteiroGerado: true })),
   reset: () => set({ resposta: estadoInicial, roteiroGerado: false }),
-}))
+    }),
+    {
+      name: 'trilho-para-questionario',
+      storage: createJSONStorage(() => localStorage),
+      partialize: (state) => ({ resposta: state.resposta, roteiroGerado: state.roteiroGerado }),
+    },
+  ),
+)
