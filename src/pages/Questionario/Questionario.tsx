@@ -13,7 +13,7 @@ const metadados = [
   {
     kickerIcone: 'schedule',
     kickerTexto: 'Planejamento Inteligente',
-    titulo: 'Quanto tempo você tem disponível para viver Canaã?',
+    titulo: 'Quanto tempo você tem para explorar Marabá?',
     descricao: 'Ajustamos as melhores atrações e pausas para o seu ritmo, sem correria.',
   },
   {
@@ -21,28 +21,28 @@ const metadados = [
     kickerTexto: 'Planejamento sob medida',
     titulo: 'Qual seu orçamento planejado para essa experiência?',
     descricao:
-      'Sem valores exatos — apenas para calibrar atrações gratuitas, taxas de preservação e gastronomia local em Canaã dos Carajás.',
+      'Sem valores exatos — apenas para calibrar atrações gratuitas, passeios de barco e gastronomia local em Marabá.',
   },
   {
     kickerIcone: 'groups',
-    kickerTexto: 'Companhia da trilha',
+    kickerTexto: 'Companhia do passeio',
     titulo: 'Com quem você vai viver essa jornada?',
     descricao:
-      'Personalizamos o nível de segurança da trilha e o tipo de estrutura ideal para o seu grupo em Canaã.',
+      'Personalizamos o ritmo do passeio e o tipo de estrutura ideal para o seu grupo em Marabá.',
   },
   {
     kickerIcone: 'travel_explore',
     kickerTexto: 'Curadoria personalizada',
     titulo: 'Quais experiências fazem seus olhos brilharem?',
     descricao:
-      'Escolha quantas opções quiser — vamos conectar cada cantinho incrível no mesmo trajeto por Canaã dos Carajás!',
+      'Escolha quantas opções quiser — vamos conectar cada cantinho incrível no mesmo trajeto por Marabá!',
   },
   {
     kickerIcone: 'explore',
     kickerTexto: 'Logística & Ritmo de Viagem',
     titulo: 'Como você vai se locomover e qual o seu ritmo ideal?',
     descricao:
-      'Ajustamos as distâncias, os tempos de parada e o nível de esforço das trilhas em Canaã dos Carajás.',
+      'Conte como você prefere se deslocar e o ritmo do passeio em Marabá.',
   },
 ]
 

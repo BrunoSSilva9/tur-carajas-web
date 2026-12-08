@@ -10,30 +10,30 @@ const opcoesTransporte: {
   {
     valor: 'carro-proprio',
     icone: 'directions_car',
-    tag: 'Ideal para Serras & Cachoeiras',
+    tag: 'Ideal para circular entre núcleos',
     titulo: 'Carro Próprio ou Alugado (4x4 / Passeio)',
     descricao:
-      'Autonomia total para explorar atrações afastadas, mirantes da Serra Sul e balneários rurais com flexibilidade.',
+      'Autonomia para circular entre a Marabá Pioneira, a Nova Marabá e a Cidade Nova no seu ritmo.',
   },
   {
     valor: 'transporte-local',
     icone: 'local_taxi',
     titulo: 'Transporte Local / Aplicativo & Transfer',
     descricao:
-      'Foco no centro urbano, praças, polos de gastronomia paraense e atrativos com acesso asfaltado rápido.',
+      'Foco na orla, praças, restaurantes e atrativos de acesso rápido por aplicativo.',
   },
   {
     valor: 'trilha-guiada',
     icone: 'hiking',
-    titulo: 'Ritmo Trilha & Ecoturismo Guiado',
+    titulo: 'Passeio Guiado',
     descricao:
-      'Caminhadas contemplativas, circuitos de cavernas e expedições pela Floresta Nacional com guia Cadastur.',
+      'Caminhadas pelo núcleo histórico e passeios de barco com guia ou barqueiro local.',
   },
 ]
 
 const opcoesNivel: { valor: NivelCaminhada; icone: string; label: string }[] = [
   { valor: 'leve', icone: 'check', label: 'Leve (Passeio)' },
-  { valor: 'moderado', icone: 'hiking', label: 'Moderado (Trilhas)' },
+  { valor: 'moderado', icone: 'hiking', label: 'Moderado (Caminhadas)' },
   { valor: 'intenso', icone: 'sprint', label: 'Intenso (Aventura)' },
 ]
 
@@ -157,11 +157,11 @@ export function EtapaRitmo({
         </div>
         <div className="flex flex-col">
           <span className="font-label-md text-label-md text-on-surface font-semibold">
-            Dica de Canaã dos Carajás:
+            Dica de Marabá:
           </span>
           <p className="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-relaxed">
-            Algumas cachoeiras nas serras exigem veículos com tração ou trechos curtos a pé. Ajustaremos
-            o itinerário para que o retorno ocorra sempre com luz natural e máxima segurança.
+            Marabá é dividida em núcleos separados pelos rios. Na Marabá Pioneira, a orla, o Museu e as
+            praças históricas ficam perto uns dos outros e dá para fazer o passeio a pé.
           </p>
         </div>
       </div>

@@ -26,7 +26,7 @@ const labelCompanhia: Record<Companhia, string> = {
 const labelTransporte: Record<Transporte, string> = {
   'carro-proprio': 'Carro próprio',
   'transporte-local': 'Transporte local / App',
-  'trilha-guiada': 'Trilha guiada a pé',
+  'trilha-guiada': 'Passeio guiado',
 }
 
 export function Perfil() {
@@ -62,7 +62,7 @@ export function Perfil() {
   ]
 
   const ajustes = [
-    { icone: 'notifications_active', label: 'Notificações e alertas de trilhas' },
+    { icone: 'notifications_active', label: 'Notificações e alertas de eventos' },
     { icone: 'language', label: 'Idioma do aplicativo', valor: 'Português (BR)' },
     { icone: 'security', label: 'Privacidade e proteção de dados' },
     { icone: 'help_outline', label: 'Central de ajuda & Dicas locais' },
@@ -94,7 +94,7 @@ export function Perfil() {
               className="w-[88px] h-[88px] rounded-full object-cover shadow-md"
             />
           </div>
-          <h2 className="font-headline-sm text-headline-sm text-tertiary">Visitante Tur Carajás</h2>
+          <h2 className="font-headline-sm text-headline-sm text-tertiary">Visitante Trilho Pará</h2>
           <div className="flex items-center justify-center gap-space-xs text-on-surface-variant mt-0.5 mb-space-sm">
             <span className="material-symbols-outlined text-[15px] text-secondary">
               flight_takeoff
@@ -121,7 +121,7 @@ export function Perfil() {
           <div className="flex items-baseline gap-space-xs mb-space-sm">
             <span className="font-display-lg-mobile text-display-lg-mobile tracking-tight">50</span>
             <span className="font-label-md text-label-md text-primary-fixed font-medium">
-              pontos Carajás
+              pontos Trilho
             </span>
           </div>
           <div className="flex flex-col gap-1.5 mb-space-md">
@@ -340,8 +340,8 @@ export function Perfil() {
 
         <div className="flex flex-col items-center justify-center gap-space-xs">
           <div className="flex flex-col items-center text-center mt-space-sm text-on-surface-variant font-body-sm text-[11px]">
-            <span>Tur Carajás v1.0.0</span>
-            <span className="text-outline">Feito com carinho por Canaã dos Carajás • PA</span>
+            <span>Trilho Pará v1.1.0</span>
+            <span className="text-outline">Feito com carinho em Marabá • PA</span>
           </div>
         </div>
       </div>

@@ -47,7 +47,7 @@ export function Eventos() {
                 Eventos & Festivais
               </span>
               <p className="font-body-sm text-body-sm text-on-surface-variant">
-                Programação cultural, gastronômica e esportiva de Canaã dos Carajás
+                Natal, Réveillon e a programação cultural de Marabá
               </p>
             </div>
           </div>

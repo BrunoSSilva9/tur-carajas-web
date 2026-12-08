@@ -16,7 +16,7 @@ const opcoes: {
     media: 'Média: R$ 0 a R$ 40 / dia',
     corMedia: 'text-primary',
     descricao:
-      'Foco em cachoeiras de livre acesso, mirantes públicos, trilhas abertas e passeios independentes na floresta nativa.',
+      'Foco na orla, praças, decoração de Natal e espaços públicos de entrada gratuita.',
   },
   {
     valor: 'medio',
@@ -25,7 +25,7 @@ const opcoes: {
     media: 'Média: R$ 50 a R$ 120 / dia',
     corMedia: 'text-[#1b5e20]',
     descricao:
-      'Atrativos com infraestrutura (balneários e fazendas ecológicas), almoço regional paraense e taxas ambientais.',
+      'Travessia de barco, almoço regional com peixe de rio e museus e espaços culturais.',
     popular: true,
   },
   {
@@ -35,7 +35,7 @@ const opcoes: {
     media: 'Média: R$ 150+ / dia',
     corMedia: 'text-tertiary',
     descricao:
-      'Guias credenciados Cadastur exclusivos, gastronomia nobre com sabores amazônicos e circuitos de ecoturismo 4x4 guiados.',
+      'Os restaurantes mais bem avaliados da cidade e passeios de barco.',
   },
 ]
 
@@ -123,8 +123,8 @@ export function EtapaOrcamento({ valor, onSelecionar }: EtapaOrcamentoProps) {
           <div className="flex flex-col gap-0.5">
             <span className="font-label-md text-label-md text-on-surface">Dica do guia local:</span>
             <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-              Mais de 60% dos atrativos naturais em Canaã dos Carajás contam com entrada franca mantida
-              pela preservação municipal.
+              Boa parte dos passeios em Marabá é gratuita: orla, praças históricas e a decoração de
+              Natal podem ser visitadas sem pagar entrada.
             </p>
           </div>
         </div>

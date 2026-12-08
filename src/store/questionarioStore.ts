@@ -20,6 +20,8 @@ interface QuestionarioState {
   setTransporte: (transporte: Transporte) => void
   setNivelCaminhada: (nivel: NivelCaminhada) => void
   marcarRoteiroGerado: () => void
+  /** aplica respostas prontas (sugestão rápida) e já marca o roteiro como gerado */
+  aplicarSugestao: (parcial: Partial<RespostaQuestionario>) => void
   reset: () => void
 }
 
@@ -27,7 +29,7 @@ const estadoInicial: RespostaQuestionario = {
   duracao: '2-3h',
   orcamento: 'medio',
   companhia: 'casal',
-  interesses: ['cachoeiras-pocos', 'mirantes-por-do-sol', 'gastronomia-paraense', 'banho-de-rio'],
+  interesses: ['orla-por-do-sol', 'gastronomia-regional', 'natal-eventos'],
   transporte: 'carro-proprio',
   nivelCaminhada: 'leve',
 }
@@ -55,5 +57,7 @@ export const useQuestionarioStore = create<QuestionarioState>((set) => ({
   setNivelCaminhada: (nivelCaminhada) =>
     set((state) => ({ resposta: { ...state.resposta, nivelCaminhada } })),
   marcarRoteiroGerado: () => set({ roteiroGerado: true }),
+  aplicarSugestao: (parcial) =>
+    set((state) => ({ resposta: { ...state.resposta, ...parcial }, roteiroGerado: true })),
   reset: () => set({ resposta: estadoInicial, roteiroGerado: false }),
 }))

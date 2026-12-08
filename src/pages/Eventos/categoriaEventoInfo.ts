@@ -19,6 +19,11 @@ export const categoriaEventoInfo: Record<
     classeBadge: 'bg-primary text-on-primary',
     classePlaceholder: 'from-primary/70 to-primary-container/70',
   },
+  'festas-fim-de-ano': {
+    label: 'Natal & Réveillon',
+    classeBadge: 'bg-secondary-container text-on-secondary-container',
+    classePlaceholder: 'from-secondary/70 to-primary/70',
+  },
   esporte: {
     label: 'Esporte',
     classeBadge: 'bg-primary-container text-on-primary-container',

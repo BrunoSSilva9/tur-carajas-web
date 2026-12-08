@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { CategoriaEvento } from '../../types'
 
 const categorias: { valor: CategoriaEvento; label: string }[] = [
+  { valor: 'festas-fim-de-ano', label: 'Natal & Réveillon' },
   { valor: 'cultura', label: 'Cultura' },
   { valor: 'gastronomia', label: 'Gastronomia' },
   { valor: 'natureza-aventura', label: 'Natureza & Aventura' },

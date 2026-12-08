@@ -1,21 +1,28 @@
-# Tur Carajás
+# Trilho Pará
 
-Plataforma digital de turismo para Canaã dos Carajás (PA), conectando visitantes a roteiros personalizados e negócios locais (guias, comerciantes, agricultores e artesãos) em um único ambiente. Projeto desenvolvido para o Hacka Start no Futuro 2026 (eixo Turismo).
+Plataforma digital de turismo para **Marabá (PA)**. Monta roteiros sob medida para o visitante e conecta quem chega à cidade com seus atrativos, eventos e negócios locais, num único lugar.
+
+O projeto nasceu como **Tur Carajás** (Canaã dos Carajás) e ficou em **2º lugar no Hacka Start no Futuro 2026** (eixo Turismo). Esta versão foi redesenhada para Marabá para ser apresentada na Câmara Municipal. A versão original está preservada na tag `v1-canaa-hackastart`.
+
+> **Protótipo.** Os dados de atrativos, restaurantes, hospedagens e eventos são reais e vêm de fontes públicas (ver "Créditos de imagens e fontes"). Preços de hospedagem não são exibidos por falta de fonte confirmada. Login, cadastro de negócios e reservas ainda não existem.
 
 ## Stack
 
 - [Vite](https://vite.dev/) + [React](https://react.dev/) + TypeScript
 - [Tailwind CSS](https://tailwindcss.com/) (mobile-first)
 - [React Router](https://reactrouter.com/)
-- [Zustand](https://zustand-demo.pmnd.rs/) (estado global do questionário)
+- [Zustand](https://zustand-demo.pmnd.rs/) (estado do questionário)
+- Testes com o runner nativo do Node (`node --test`, Node 24+)
 
-Nesta etapa o projeto é **somente frontend**: os dados de atrativos, negócios e restaurantes são mockados em JSON (`src/data/`) e acessados por uma camada de serviços (`src/services/`) que simula chamadas de API — quando o backend existir, basta trocar a implementação interna desses serviços.
+Nesta etapa o projeto é **somente frontend**. Os dados ficam em JSON (`src/data/`) e são acessados por uma camada de serviços (`src/services/`) que simula chamadas de API. Quando houver backend, basta trocar a implementação interna desses serviços.
 
 ## Como rodar localmente
 
 ```bash
 npm install
-npm run dev
+npm run dev     # servidor de desenvolvimento
+npm test        # testes (conteúdo, regras e roteiro)
+npm run build   # build de produção
 ```
 
 ## Estrutura de pastas
@@ -23,25 +30,41 @@ npm run dev
 ```
 src/
 ├── components/
-│   ├── ui/           # botões, inputs, badges genéricos
-│   └── layout/       # Header, Footer, menu mobile
+│   ├── ui/           # botões, badges, crédito de foto
+│   └── layout/       # Header, BottomNav, Layout
 ├── pages/
-│   ├── Home/
+│   ├── Home/         # destaque "Natal em Marabá"
 │   ├── Questionario/
 │   ├── Roteiro/
 │   ├── Catalogo/
+│   ├── Eventos/
+│   ├── Hospedagem/
+│   ├── MeusRoteiros/
+│   ├── Perfil/
 │   └── PerfilNegocio/
-├── data/              # mocks: atrativos.json, negocios.json, restaurantes.json
-├── services/          # camada de acesso aos dados (hoje lê JSON local)
+├── data/             # atrativos, restaurantes, hospedagem, negocios, eventos (JSON)
+├── services/         # camada de acesso aos dados (hoje lê JSON local)
+├── lib/              # regras puras e testadas (sazonalidade, preço, roteiro)
 ├── hooks/
-├── types/             # interfaces TS: Atrativo, Negocio, Restaurante, RespostaQuestionario
+├── constants/
+├── types/
 ├── router/
-├── store/             # Zustand
-└── styles/
+└── store/            # Zustand
 ```
+
+## Créditos de imagens e fontes
+
+Todas as fotos de terceiros mostram o crédito sobre a imagem no app. A lista completa de fontes (textos, dados e fotos) está em [docs/fontes-conteudo-maraba.md](docs/fontes-conteudo-maraba.md). Em resumo:
+
+- **SEMTUR Marabá** (semtur.maraba.pa.gov.br): fotos e descrições dos pontos turísticos.
+- **Prefeitura de Marabá** (maraba.pa.gov.br): fotos do Natal 2026 e do Réveillon.
+- **Portal Debate** (debatecarajas.com.br): notícias e foto do Natal 2026.
+- **Wikimedia Commons**: Túllio F (CC BY-SA 4.0) e Hallel (domínio público).
+- **Restaurant Guru**: fotos, notas e endereços dos restaurantes.
+- **KAYAK**: foto do Golden Ville Hotel.
 
 ## Convenção de branches
 
 - `main`: branch estável
 - `dev`: branch de integração
-- `feature/nome-da-tela`: branches de desenvolvimento de cada tela/funcionalidade
+- `feature/nome-da-tela`: branches de desenvolvimento de cada tela ou funcionalidade

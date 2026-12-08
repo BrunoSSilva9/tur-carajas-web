@@ -1,17 +1,30 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useQuestionarioStore } from '../../store/questionarioStore'
 import { EstadoVazio } from './EstadoVazio'
 import { AjustarParadasModal } from './AjustarParadasModal'
-import { paradasIniciais } from './tipos'
+import type { Parada } from './tipos'
+import { listarAtrativos } from '../../services/atrativosService'
+import { listarRestaurantes } from '../../services/restaurantesService'
+import { formatarDuracao, gerarRoteiro, type RoteiroGerado } from '../../lib/gerarRoteiro'
 
 export function Roteiro() {
-  const { roteiroGerado, marcarRoteiroGerado } = useQuestionarioStore()
-  const [paradas, setParadas] = useState(paradasIniciais)
+  const { roteiroGerado, aplicarSugestao, resposta } = useQuestionarioStore()
+  const [paradas, setParadas] = useState<Parada[]>([])
+  const [resumo, setResumo] = useState<Omit<RoteiroGerado, 'paradas'> | null>(null)
   const [modalAberto, setModalAberto] = useState(false)
   const [salvo, setSalvo] = useState(false)
 
+  useEffect(() => {
+    if (!roteiroGerado) return
+    Promise.all([listarAtrativos(), listarRestaurantes()]).then(([atrativos, restaurantes]) => {
+      const { paradas: geradas, ...totais } = gerarRoteiro(resposta, atrativos, restaurantes, new Date())
+      setParadas(geradas)
+      setResumo(totais)
+    })
+  }, [roteiroGerado, resposta])
+
   if (!roteiroGerado) {
-    return <EstadoVazio onUsarSugestao={marcarRoteiroGerado} />
+    return <EstadoVazio onUsarSugestao={aplicarSugestao} />
   }
 
   return (
@@ -22,10 +35,10 @@ export function Roteiro() {
           <div className="flex-1 min-w-0">
             <span className="inline-flex items-center gap-1 text-secondary font-label-sm text-label-sm uppercase tracking-wider mb-1">
               <span className="material-symbols-outlined text-[14px]">auto_awesome</span>
-              Gerado com Inteligência EcoTur
+              Montado com base nas suas respostas
             </span>
             <h1 className="font-headline-sm text-headline-sm text-on-surface leading-tight">
-              Seu Roteiro Perfeito: Um Dia em Canaã 🌿
+              Seu Roteiro em Marabá 🌊
             </h1>
           </div>
           <div className="flex items-center gap-space-xs shrink-0">
@@ -60,26 +73,29 @@ export function Roteiro() {
           <div className="bg-surface-container-low rounded-lg p-space-xs flex flex-col items-center text-center">
             <span className="text-[14px]">⏱️</span>
             <span className="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Duração</span>
-            <span className="font-label-md text-label-md text-on-surface font-semibold">6h30</span>
+            <span className="font-label-md text-label-md text-on-surface font-semibold">
+              {resumo ? formatarDuracao(resumo.duracaoTotalMin) : '—'}
+              {resumo?.dias === 2 && <span className="font-normal"> · 2 dias</span>}
+            </span>
           </div>
           <div className="bg-surface-container-low rounded-lg p-space-xs flex flex-col items-center text-center">
             <span className="text-[14px]">💰</span>
             <span className="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Custo est.</span>
-            <span className="font-label-md text-label-md text-secondary font-semibold">R$ 85</span>
+            <span className="font-label-md text-label-md text-secondary font-semibold">
+              {!resumo ? '—' : resumo.custoTotal === 0 ? 'Gratuito' : `R$ ${resumo.custoTotal}`}
+            </span>
           </div>
           <div className="bg-surface-container-low rounded-lg p-space-xs flex flex-col items-center text-center">
-            <span className="text-[14px]">🚗</span>
-            <span className="font-label-sm text-label-sm text-on-surface-variant mt-0.5">
-              Deslocamento
-            </span>
-            <span className="font-label-md text-label-md text-on-surface font-semibold">18 km</span>
+            <span className="text-[14px]">📍</span>
+            <span className="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Paradas</span>
+            <span className="font-label-md text-label-md text-on-surface font-semibold">{paradas.length}</span>
           </div>
         </div>
 
         <div className="flex items-center gap-space-sm bg-primary-fixed/25 rounded-lg p-space-sm text-on-primary-fixed">
           <span className="material-symbols-outlined text-[20px] text-primary shrink-0">wb_sunny</span>
           <p className="font-body-sm text-body-sm leading-snug">
-            Melhor período de sol até 15h. Leve protetor solar biodegradável e água fresca.
+            Marabá é quente o ano todo: leve água e protetor solar, e guarde o fim de tarde para o pôr do sol na orla.
           </p>
         </div>
       </section>
@@ -89,6 +105,11 @@ export function Roteiro() {
         <div className="space-y-space-md relative">
           {paradas.map((parada, index) => (
             <div key={parada.id}>
+              {resumo?.dias === 2 && parada.dia !== paradas[index - 1]?.dia && (
+                <div className="relative z-10 ml-12 mb-space-sm font-title-md text-title-md text-primary">
+                  Dia {parada.dia}
+                </div>
+              )}
               <div className="relative flex items-start gap-space-md">
                 <div className="relative z-10 w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline-sm text-[16px] shadow-sm shrink-0 ring-4 ring-surface">
                   {index + 1}
@@ -116,7 +137,7 @@ export function Roteiro() {
                     </div>
                   </div>
                   <h2 className="font-title-md text-title-md text-on-surface">{parada.nome}</h2>
-                  <div className="w-full h-36 rounded-lg overflow-hidden relative">
+                  <div className="w-full h-36 rounded-lg overflow-hidden relative bg-gradient-to-br from-primary/60 to-secondary/50">
                     <div
                       className="w-full h-full bg-cover bg-center"
                       style={{ backgroundImage: `url('${parada.imagem}')` }}
@@ -163,13 +184,13 @@ export function Roteiro() {
             </span>
           </div>
           <span className="font-label-sm text-label-sm text-on-surface-variant">
-            PA-160 e acessos
+            Marabá · {resumo?.dias === 2 ? '2 dias' : '1 dia'}
           </span>
         </div>
         <div className="w-full h-40 bg-surface-container rounded-lg relative overflow-hidden shadow-inner flex items-end p-space-sm">
           <div className="bg-surface-container-lowest/90 backdrop-blur-md rounded-lg p-space-xs px-space-sm flex items-center gap-2 text-on-surface shadow-sm">
             <span className="w-2.5 h-2.5 rounded-full bg-primary animate-ping" />
-            <span className="font-label-sm text-label-sm">{paradas.length} paradas sequenciais otimizadas</span>
+            <span className="font-label-sm text-label-sm">{paradas.length} paradas em sequência</span>
           </div>
         </div>
       </section>

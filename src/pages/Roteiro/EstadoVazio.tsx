@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import type { RespostaQuestionario } from '../../types'
 
 interface SugestaoRapida {
   nome: string
@@ -10,37 +11,39 @@ interface SugestaoRapida {
   precoClasse: string
   icone: string
   imagem: string
+  /** respostas aplicadas ao escolher a sugestão */
+  resposta: Partial<RespostaQuestionario>
 }
 
 const sugestoes: SugestaoRapida[] = [
   {
-    nome: 'Circuito Ecoturismo Express',
-    descricao: 'Cachoeiras e banhos naturais perto da cidade',
-    tempo: '3h',
+    nome: 'Natal na Marabá Pioneira',
+    descricao: 'Árvore de 40 m, Casinha do Papai Noel e a Praça São Félix',
+    tempo: '3h10',
     preco: 'Gratuito',
-    categoria: 'Ecoturismo',
+    categoria: 'Natal',
     categoriaClasse: 'bg-secondary text-on-secondary',
     precoClasse: 'text-primary',
-    icone: 'water_drop',
-    imagem:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuCDS1HaCBJ4eiE_PcmGOoCtEEFFoVDeFd2bP69MlaJFciPmnyRglTJulARcH3Aa0JFL_LHQwMjuBxT8AwLQn6ti7ljmXS6oK77iJ1Y0Uc5OqFw860AB0MnQcLwH9GDlOVtLB4B38HiMm1I-q08u87Fc0kq5SAa97f7t7Gk9t8aI5Jzbl8DQFdswZ3L-6TzrbrUfPhPGAHVmqdszSy6qV1RAbvcyRQoV1by40L8X342UXOHaR_KRBgwN',
+    icone: 'park',
+    imagem: '/images/atrativos/atr-natal-arvore-40m.jpg',
+    resposta: { duracao: 'meio-dia', orcamento: 'baixo', interesses: ['natal-eventos'] },
   },
   {
     nome: 'Pôr do Sol & Gastronomia',
-    descricao: 'Mirante da Serra e culinária típica paraense',
-    tempo: '4h',
-    preco: 'R$ 60',
-    categoria: 'Gastronomia & Vista',
+    descricao: 'Orla do Tocantins, ponte rodoferroviária e almoço com peixe de rio',
+    tempo: '5h30',
+    preco: 'R$ 50',
+    categoria: 'Orla & Sabores',
     categoriaClasse: 'bg-secondary-container text-on-secondary-container',
     precoClasse: 'text-secondary',
     icone: 'restaurant',
-    imagem:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuCoHUDIBIB5R6CFpJG9RxJgUalT_YFocTwyJd0KmhA4IWmFhX6i4SQZJg9DUVpF1HZVnIC0_Xe6UdZ2RAQ6tsU_Lk49XLSeJxmpFwjst3OUYAn8AVJ8rpinjzKZS5ubKPZsq7CoIz9ofcmWUN-ge4xWvdOEtfQ_IzGdjnsxgjq6WcLGxGA_pj2BMzfReTOgEzcAKC_w_0PuY1lOwtyi32rajMkp1PGvjeuv8y2tIWyacps6cvSfZab7',
+    imagem: '/images/atrativos/atr-orla-sebastiao-miranda.jpg',
+    resposta: { duracao: 'meio-dia', orcamento: 'medio', interesses: ['orla-por-do-sol', 'gastronomia-regional'] },
   },
 ]
 
 interface EstadoVazioProps {
-  onUsarSugestao: () => void
+  onUsarSugestao: (resposta: Partial<RespostaQuestionario>) => void
 }
 
 export function EstadoVazio({ onUsarSugestao }: EstadoVazioProps) {
@@ -55,7 +58,7 @@ export function EstadoVazio({ onUsarSugestao }: EstadoVazioProps) {
         </div>
         <h1 className="font-headline-md text-headline-md text-on-surface">Seu Roteiro</h1>
         <p className="font-body-md text-body-md text-on-surface-variant">
-          Planeje o dia perfeito em Canaã dos Carajás
+          Planeje o dia perfeito em Marabá
         </p>
       </section>
 
@@ -103,7 +106,7 @@ export function EstadoVazio({ onUsarSugestao }: EstadoVazioProps) {
               route
             </span>
             <span className="font-body-sm text-body-sm text-on-surface">
-              Atrações calibradas com cálculo de trajeto
+              Paradas organizadas por horário
             </span>
           </div>
         </div>
@@ -122,9 +125,9 @@ export function EstadoVazio({ onUsarSugestao }: EstadoVazioProps) {
       <section className="mt-space-lg flex flex-col gap-space-md">
         <div className="flex items-center justify-between">
           <div className="flex flex-col">
-            <h3 className="font-title-md text-title-md text-on-surface">Roteiros populares em Canaã</h3>
+            <h3 className="font-title-md text-title-md text-on-surface">Roteiros populares em Marabá</h3>
             <span className="font-body-sm text-body-sm text-on-surface-variant">
-              Inspirações selecionadas por guias locais
+              Sugestões para começar
             </span>
           </div>
         </div>
@@ -171,7 +174,7 @@ export function EstadoVazio({ onUsarSugestao }: EstadoVazioProps) {
                 <button
                   aria-label={`Adicionar ${sugestao.nome} ao meu roteiro`}
                   type="button"
-                  onClick={onUsarSugestao}
+                  onClick={() => onUsarSugestao(sugestao.resposta)}
                   className="flex-shrink-0 w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-colors"
                 >
                   <span className="material-symbols-outlined text-[18px]">add</span>
@@ -188,11 +191,11 @@ export function EstadoVazio({ onUsarSugestao }: EstadoVazioProps) {
         </div>
         <div className="flex flex-col min-w-0">
           <span className="font-label-sm text-label-sm uppercase tracking-wide text-primary">
-            Dica de Canaã
+            Dica de Marabá
           </span>
           <p className="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
-            Prefira visitar as cachoeiras pela manhã para aproveitar as águas mais cristalinas e a
-            melhor luz solar.
+            Reserve o fim de tarde para a orla: o pôr do sol sobre o Tocantins é o mais bonito da
+            cidade, e à noite as luzes de Natal estão acesas.
           </p>
         </div>
       </section>

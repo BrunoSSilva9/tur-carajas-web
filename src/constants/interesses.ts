@@ -1,13 +1,12 @@
 import type { InteresseViagem } from '../types'
 
 export const opcoesInteresses: { valor: InteresseViagem; label: string; icone: string }[] = [
-  { valor: 'cachoeiras-pocos', label: 'Cachoeiras & Poços Naturais', icone: 'waterfall_chart' },
-  { valor: 'mirantes-por-do-sol', label: 'Mirantes & Pôr do Sol', icone: 'wb_twilight' },
-  { valor: 'gastronomia-paraense', label: 'Gastronomia Paraense & Peixes', icone: 'restaurant' },
-  { valor: 'trilhas-ecologicas', label: 'Trilhas Ecológicas na Floresta', icone: 'hiking' },
-  { valor: 'banho-de-rio', label: 'Banho de Rio & Balneários', icone: 'pool' },
-  { valor: 'cavernas-arqueologia', label: 'Cavernas & Arqueologia', icone: 'explore' },
-  { valor: 'fotografia-natureza', label: 'Fotografia de Natureza', icone: 'photo_camera' },
-  { valor: 'observacao-aves', label: 'Observação de Aves & Fauna', icone: 'nature' },
-  { valor: 'eventos-culturais', label: 'Eventos Culturais & Música', icone: 'festival' },
+  { valor: 'praias-de-rio', label: 'Praias de Rio & Banho', icone: 'beach_access' },
+  { valor: 'orla-por-do-sol', label: 'Orla & Pôr do Sol no Encontro dos Rios', icone: 'wb_twilight' },
+  { valor: 'passeios-de-barco', label: 'Passeios de Barco', icone: 'sailing' },
+  { valor: 'historia-ferrovia', label: 'História, Museus & Ferrovia', icone: 'train' },
+  { valor: 'gastronomia-regional', label: 'Gastronomia Paraense & Peixes de Rio', icone: 'restaurant' },
+  { valor: 'artesanato-cultura', label: 'Artesanato & Cultura Local', icone: 'palette' },
+  { valor: 'natal-eventos', label: 'Natal & Eventos da Cidade', icone: 'celebration' },
+  { valor: 'fotografia', label: 'Fotografia', icone: 'photo_camera' },
 ]

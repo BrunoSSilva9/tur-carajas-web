@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Categoria } from '../../types'
+import { CreditoFoto } from '../../components/ui/CreditoFoto'
 
 const categoriaInfo: Record<Categoria, { label: string; icone: string; classeBadge: string; classePlaceholder: string }> = {
   natureza: {
@@ -59,6 +60,9 @@ interface CardItemProps {
   descricaoCurta: string
   bairro: string
   imagem?: string
+  creditoImagem?: string
+  /** passado só quando o item está fora da época */
+  sazonalLabel?: string
   nota?: number
   avaliacoes?: number
   linkPara?: string
@@ -70,6 +74,8 @@ export function CardItem({
   descricaoCurta,
   bairro,
   imagem,
+  creditoImagem,
+  sazonalLabel,
   nota,
   avaliacoes,
   linkPara,
@@ -124,6 +130,17 @@ export function CardItem({
             </span>
           </button>
         </div>
+
+        {temFoto && <CreditoFoto credito={creditoImagem} />}
+
+        {sazonalLabel && (
+          <div className="absolute top-space-sm left-space-sm">
+            <span className="inline-flex items-center gap-1 rounded-full bg-surface-container-lowest/95 px-2.5 py-1 text-xs font-semibold text-secondary shadow-sm">
+              <span className="material-symbols-outlined text-[14px]">event_busy</span>
+              {sazonalLabel}
+            </span>
+          </div>
+        )}
 
         <div className="absolute bottom-space-sm left-space-sm">
           <span

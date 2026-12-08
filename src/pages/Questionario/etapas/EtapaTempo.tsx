@@ -13,7 +13,7 @@ const opcoes: {
     icone: 'bolt',
     titulo: '2 a 3 horas',
     badge: 'Ideal p/ hoje',
-    descricao: 'Circuito rápido com parada revigorante e mirante panorâmico.',
+    descricao: 'Circuito rápido pela orla e pelo núcleo histórico.',
     destaque: 'ideal',
   },
   {
@@ -21,21 +21,21 @@ const opcoes: {
     icone: 'wb_sunny',
     titulo: 'Meio período',
     badge: '4 a 5h',
-    descricao: 'Manhã ou tarde com direito a almoço regional e cachoeira.',
+    descricao: 'Manhã ou tarde pela beira-rio e o núcleo histórico.',
   },
   {
     valor: 'dia-inteiro',
-    icone: 'forest',
+    icone: 'sailing',
     titulo: 'Dia inteiro',
     badge: '8h+',
-    descricao: 'Imersão completa com trilha, banho de rio e pôr do sol inesquecível.',
+    descricao: 'Museu, artesanato, almoço com peixe de rio e pôr do sol na orla.',
   },
   {
     valor: 'fim-de-semana',
-    icone: 'hiking',
+    icone: 'luggage',
     titulo: 'Final de semana',
     badge: '2 dias',
-    descricao: 'A rota completa de ecoturismo, cavernas misteriosas e culinária típica.',
+    descricao: 'Marabá completa: história, gastronomia, rios e a programação da cidade.',
   },
 ]
 
@@ -114,7 +114,7 @@ export function EtapaTempo({ valor, onSelecionar }: EtapaTempoProps) {
       <div className="flex items-center gap-space-sm p-space-sm bg-surface-container-low rounded-lg mt-space-md text-on-surface-variant">
         <span className="material-symbols-outlined text-secondary text-[18px]">verified</span>
         <span className="font-body-sm text-body-sm">
-          Os roteiros contam com estimativas reais de deslocamento nas serras de Carajás.
+          Os roteiros incluem uma margem de deslocamento entre cada parada.
         </span>
       </div>
     </>

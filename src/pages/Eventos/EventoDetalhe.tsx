@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import type { Evento } from '../../types'
 import { buscarEventoPorId } from '../../services/eventosService'
 import { categoriaEventoInfo } from './categoriaEventoInfo'
+import { CreditoFoto } from '../../components/ui/CreditoFoto'
 
 export function EventoDetalhe() {
   const { id } = useParams<{ id: string }>()
@@ -51,11 +52,16 @@ export function EventoDetalhe() {
 
       <div className="px-margin flex flex-col gap-space-md pb-space-xl">
         <div
-          className={`relative h-48 w-full rounded-xl bg-gradient-to-br ${info.classePlaceholder} flex items-center justify-center`}
+          className={`relative h-48 w-full overflow-hidden rounded-xl bg-gradient-to-br ${info.classePlaceholder} flex items-center justify-center`}
         >
-          <span className="material-symbols-outlined text-[56px] text-on-primary">
-            {evento.icone}
-          </span>
+          {evento.imagem ? (
+            <>
+              <img src={evento.imagem} alt={evento.nome} className="absolute inset-0 h-full w-full object-cover" />
+              <CreditoFoto credito={evento.creditoImagem} />
+            </>
+          ) : (
+            <span className="material-symbols-outlined text-[56px] text-on-primary">{evento.icone}</span>
+          )}
           <span
             className={`absolute top-3 left-3 font-label-sm text-label-sm px-space-sm py-space-xs rounded-full shadow-sm ${info.classeBadge}`}
           >
@@ -68,6 +74,17 @@ export function EventoDetalhe() {
           <p className="font-body-md text-body-md text-on-surface-variant">
             {evento.descricaoCurta}
           </p>
+          {evento.fonteUrl && (
+            <a
+              href={evento.fonteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary underline"
+            >
+              <span className="material-symbols-outlined text-[14px]">open_in_new</span>
+              Fonte da informação
+            </a>
+          )}
         </div>
 
         <div className="grid grid-cols-2 gap-space-sm">
@@ -105,7 +122,7 @@ export function EventoDetalhe() {
                 event_available
               </span>
               <h2 className="font-title-md text-title-md text-on-surface">
-                Programação (exemplo)
+                Programação
               </h2>
             </div>
             <div className="relative pl-6 space-y-space-md">
